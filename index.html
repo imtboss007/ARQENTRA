@@ -387,10 +387,12 @@ assemblyCache[selected.id]=ASSEMBLY_MODEL.serialize(assemblyState);
 }
 function updateAssemblyTransform(input){
 if(!assemblyState||!selectedAssemblyId)return;
-let parts=input.dataset.assemblyTransform.split("."),group=parts[0],axis=parts[1],value=input.value;
+let inputId=input.id,parts=input.dataset.assemblyTransform.split("."),group=parts[0],axis=parts[1],value=input.value;
 let changes={};changes[group]={};changes[group][axis]=value;
 ASSEMBLY_MODEL.update(assemblyState,selectedAssemblyId,changes);
-renderAssembly();save();
+renderAssembly();
+const next=$(inputId);if(next){next.focus();if(typeof next.select==="function")next.select()}
+save();
 }
 function exportAssemblyCsv(){
 if(!selected)return;
@@ -431,6 +433,8 @@ if(event.key!=="Enter"&&event.key!==" ")return;
 const target=event.target.closest("[data-component-id]");
 if(!target)return;
 event.preventDefault();selectedAssemblyId=target.dataset.componentId;renderAssembly();
+const next=Array.from(host.querySelectorAll("[data-component-id]")).find(item=>item.dataset.componentId===selectedAssemblyId);
+if(next)next.focus();
 });
 }
 function blobDownload(name,text,type){let blob=new Blob([text],{type:type||"text/plain"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -508,8 +512,8 @@ function toast(msg){let el=$("toast");el.textContent=msg;el.classList.add("show"
 $("addDoor").addEventListener("click",()=>ROOM_GEOMETRY.add("door"));$("addWindow").addEventListener("click",()=>ROOM_GEOMETRY.add("window"));$("addColumn").addEventListener("click",()=>ROOM_GEOMETRY.add("column"));$("addBeam").addEventListener("click",()=>ROOM_GEOMETRY.add("beam"));$("addObstruction").addEventListener("click",()=>ROOM_GEOMETRY.add("obstruction"));$("roomDimensionSource").addEventListener("change",()=>{ROOM_GEOMETRY.update();save()});$("roomDimensionConfidence").addEventListener("change",()=>{ROOM_GEOMETRY.update();save()});
 $("generateBtn").addEventListener("click",generate);
 document.querySelectorAll("[data-visual-mode]").forEach(button=>button.addEventListener("click",()=>{visualMode=button.dataset.visualMode;renderVisualMode()}));
-$("assemblyComponentSelect").addEventListener("change",event=>{selectedAssemblyId=event.target.value;renderAssembly()});
-$("assemblyVisible").addEventListener("change",event=>{ASSEMBLY_MODEL.setVisible(assemblyState,selectedAssemblyId,event.target.checked);renderAssembly();save()});
+$("assemblyComponentSelect").addEventListener("change",event=>{selectedAssemblyId=event.target.value;renderAssembly();$("assemblyComponentSelect").focus()});
+$("assemblyVisible").addEventListener("change",event=>{ASSEMBLY_MODEL.setVisible(assemblyState,selectedAssemblyId,event.target.checked);renderAssembly();$("assemblyVisible").focus();save()});
 document.querySelectorAll("[data-assembly-transform]").forEach(input=>input.addEventListener("change",()=>updateAssemblyTransform(input)));
 $("resetAssembly").addEventListener("click",()=>{ensureAssemblyState();assemblyState=ASSEMBLY_MODEL.resetLayout(assemblyState);selectedAssemblyId=assemblyState.components[0]?.id||"";renderAssembly();save();toast("Draft component layout reset.")});
 $("exportAssemblyCsv").addEventListener("click",exportAssemblyCsv);
