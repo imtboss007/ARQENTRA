@@ -40,6 +40,7 @@ jobs:
           node scripts/test-room-model.mjs
           node scripts/test-design-visuals.mjs
           node scripts/test-assembly.mjs
+          node scripts/test-experience-lab.mjs
 
       - name: Stage web application
         run: |
