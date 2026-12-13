@@ -43,7 +43,7 @@ jobs:
       - name: Initialize local CAD project
         run: agentcad init --name arqentra-ci
       - name: Generate STEP from example furniture panels
-        run: agentcad run examples/agentcad/panel_layout_example.py --label ci-smoke --no-daemon > agentcad-result.json
+        run: agentcad run examples/agentcad/panel_layout_example.py --label ci-smoke --no-daemon --no-preview --no-diff --no-view > agentcad-result.json
       - name: Verify STEP artifact
         run: python scripts/verify-agentcad-result.py agentcad-result.json
       - name: Upload STEP smoke-test artifact
