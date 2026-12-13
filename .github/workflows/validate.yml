@@ -33,6 +33,31 @@ jobs:
       - name: Compile AgentCAD example script
         run: python -m py_compile examples/agentcad/panel_layout_example.py arqentra-agentcad-smoke.py
 
+  browser-acceptance:
+    name: Desktop and mobile browser acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install test and application dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser acceptance
+        run: npm run test:e2e
+      - name: Upload browser screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARQENTRA-Browser-Acceptance
+          path: test-results/
+          if-no-files-found: warn
+
   agentcad-step-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 20
