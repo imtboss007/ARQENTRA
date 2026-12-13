@@ -116,6 +116,8 @@ test("furniture placement requires explicit clearances and detects room-boundary
   await expect(first).toBeVisible();
   await first.click();
   await expect(page.locator("#furniturePlacementPlan svg")).toBeVisible();
+  await expect(page.locator("#engineeringReviewGrid .review-role")).toHaveCount(8);
+  await expect(page.locator("#engineeringReview")).toContainText("not AI agents");
   await expect(page.locator("#furniturePlacementChecks li").filter({hasText:"Room boundary and ceiling"})).toHaveAttribute("data-status","not_evaluated");
   await page.locator("#placementX").fill("100");
   await page.locator("#placementY").fill("100");
