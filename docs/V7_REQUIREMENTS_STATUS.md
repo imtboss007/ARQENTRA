@@ -57,3 +57,21 @@ A human browser check on desktop and mobile, an automated browser test, validati
 - ARQENTRA exports a Panelizer v1 design file and a local AgentCAD build123d script.
 - Export-function tests use a deterministic mock project to inspect CSV BOM, DXF group codes and layers, AgentCAD script structure and embedded JSON, and Panelizer panel schema.
 - These tests validate handoff structure, not the actual Panelizer application import or AgentCAD STEP execution.
+
+
+## Visual engineering addendum (Section 25 and ten supplied experience concepts)
+
+| Experience | ARQENTRA decision | State |
+|---|---|---|
+| Particle scatter statue | Decorative 90k-particle hero; no room/model inspection benefit and high GPU/battery cost | Not selected |
+| Blueprint reveal | Envelope projections from current editable dimensions | Implemented and unit-tested |
+| Gravity page | Would destabilise spatial inputs and technical review | Rejected |
+| Exploded view | Current model lacks component placement, joints and transforms; separated panel-envelope view is the bounded alternative | Implemented with explicit non-assembly disclaimer |
+| Jelly scroll | Decorative deformation; no task benefit | Rejected |
+| 3D driving page | Unrelated to room planning and furniture manufacturing | Rejected |
+| Flavor spin | Bottle/product marketing interaction, not applicable to the workspace | Rejected |
+| Photo tunnel | High-motion gallery pattern not needed for room capture | Rejected |
+| Spiral gallery | High-motion gallery pattern not needed for room capture | Rejected |
+| Letter portal | Marketing landing-page treatment, not an engineering workspace interaction | Not selected |
+
+The warm material palette is preserved. Technical blue is scoped to the blueprint drawing surface; the panel spread uses a material-paper surface. No generic effects showcase, paid service or external visual runtime was added. The app still does not claim a Three.js/WebGL viewer, shader engine, particle scene or production assembly drawing.
