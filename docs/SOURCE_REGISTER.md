@@ -6,6 +6,19 @@ This is a first, targeted audit of sources most relevant to ARQENTRA's interior-
 
 For each entry below, GitHub repository metadata, the repository README, and the stated licence file were retrieved through the connected GitHub source. Package manifests were inspected where listed. No source code has been copied into ARQENTRA in this release. Repository visibility and default branches are observations at the time of inspection; they can change.
 
+## Verified counts — current scoped audit
+
+- Unique GitHub repositories verified: **7**.
+- Unique source entries investigated in this shortlist: **7**.
+- Repository licence distribution: **4 MIT**, **2 Apache-2.0**, **1 AGPL-3.0**.
+- README and licence inspected: **7 repositories**.
+- Package / Python project manifests inspected: **5 repositories**.
+- Functional categories represented: **2 spatial / room tools**, **2 furniture / panel-design tools**, **2 CAD automation tools**, and **1 agent-orchestration framework**. Categories describe primary fit and are not additional repository counts.
+- Codebases copied or embedded into ARQENTRA: **0**.
+- File-format interoperability implemented: **1** (OpenPlan3D documented web-project JSON room-shell export).
+- External repo installation / integration tests completed inside ARQENTRA: **0**.
+- Total source entries in the full supplied prompt: **not yet counted**. The remaining heterogeneous entries must be normalised and deduplicated before that number can be reported.
+
 ## First shortlist
 
 | Source | GitHub verification | Licence observed | What the inspected source says it does | ARQENTRA decision |
