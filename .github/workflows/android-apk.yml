@@ -40,7 +40,9 @@ jobs:
           node scripts/test-room-model.mjs
 
       - name: Stage web application
-        run: npm run prepare:web
+        run: |
+          npm run prepare:web
+          node scripts/test-android-web.mjs
 
       - name: Add Android native project
         run: npx cap add android
