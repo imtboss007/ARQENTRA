@@ -17,11 +17,12 @@ for (const [index, match] of scripts.entries()) {
 for (const token of ["localStorage", "URL.createObjectURL", "application/dxf", "text/csv", "prefers-reduced-motion","priorityWords","activeFloorId","rooms","walls","from build123d import Align, Box, Compound, Pos","show_object(Compound(children=solids))","format:\"panelizer\"","downloadPanelizer"]) {
   assert.ok(html.includes(token), "Missing expected implementation marker: " + token);
 }
-for (const path of ["../room-model.js", "../room-geometry-ui.js"]) {
+const roomModuleSources = ["../room-model.js", "../room-geometry-ui.js"].map((path) => {
   const source = readFileSync(new URL(path, import.meta.url), "utf8");
   new Function(source);
-}
+  return source;
+}).join("\n");
 for (const token of ["ARQENTRA_ROOM_MODEL", "ARQENTRA_ROOM_GEOMETRY", "validateRoomModel", "dimensionProvenance"]) {
-  assert.ok(html.includes(token) || readFileSync(new URL("../room-model.js", import.meta.url), "utf8").includes(token), "Missing room geometry marker: " + token);
+  assert.ok(html.includes(token) || roomModuleSources.includes(token), "Missing room geometry marker: " + token);
 }
 console.log("ARQENTRA static checks passed.");
