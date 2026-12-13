@@ -146,3 +146,13 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - Kept room model, room geometry UI, design visuals, schematic assembly model/viewer and Experience Studio in their own files.
 - Android staging copies all assets and compares source/staged bytes.
 - The page entry point is now approximately 20 KB instead of approximately 85 KB. This is a structural split only; the concept catalogue and portions of the main controller are still coupled and need further domain-level extraction.
+
+## 11. Measured-room furniture placement and eight-role review
+
+- Added a placement model for room-coordinate furniture origin (X/Y), 0/90/180/270-degree footprint orientation, vertical elevation and explicit wall / skirting clearance.
+- The plan checks room boundary / ceiling, bounding-footprint overlap with measured columns / obstructions / beams, and doorway approach corridors only when door measurements and a user-supplied approach clearance exist.
+- Missing dimensions and blank clearances remain not evaluated. Placement is stored per selected concept and exported in Project JSON with the check results.
+- Added an eight-role deterministic review panel (spatial, furniture, fabrication, CAD/drawing, mechanism, materials/procurement, safety/installation, QA/release) with statuses, evidence notes and next actions.
+- The review module is not an AI multi-agent runtime or professional sign-off. It deliberately reports missing structural, kinematic, ergonomic, sourcing, production drawing and independent inspection evidence.
+- Unit and Playwright browser acceptance cover the placement engine and panel; latest run status must be checked before reporting a CI pass.
+- Detailed review rules: docs/ENGINEERING_REVIEW.md.
