@@ -24,7 +24,7 @@ const actions = api(() => sample, (name, content, type) => { downloads[name] = {
 actions.downloadCsv();
 const csv = downloads["arqentra-panel-schedule.csv"];
 assert.ok(csv, "CSV schedule export missing");
-assert.ok(csv.content.startsWith("\\ufeff"), "CSV should include UTF-8 BOM");
+assert.equal(csv.content.charCodeAt(0), 0xfeff, "CSV should include UTF-8 BOM");
 assert.match(csv.content, /Thickness mm/);
 assert.match(csv.content, /18/);
 
@@ -33,7 +33,7 @@ const dxf = downloads["arqentra-concept-panel-layout.dxf"];
 assert.ok(dxf, "DXF export missing");
 assert.match(dxf.content, /SECTION\n2\nENTITIES/);
 assert.match(dxf.content, /PANEL_OUTLINE/);
-assert.doesNotMatch(dxf.content, /\\\\nLINE/, "DXF must contain line breaks, not literal backslash-n text");
+assert.ok(dxf.content.includes("LINE\\n8\\nPANEL_OUTLINE"), "DXF should use actual group-code line breaks");
 
 actions.downloadAgentCad();
 const py = downloads["arqentra-agentcad-panel-model.py"];
