@@ -154,5 +154,16 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - Missing dimensions and blank clearances remain not evaluated. Placement is stored per selected concept and exported in Project JSON with the check results.
 - Added an eight-role deterministic review panel (spatial, furniture, fabrication, CAD/drawing, mechanism, materials/procurement, safety/installation, QA/release) with statuses, evidence notes and next actions.
 - The review module is not an AI multi-agent runtime or professional sign-off. It deliberately reports missing structural, kinematic, ergonomic, sourcing, production drawing and independent inspection evidence.
-- Unit and Playwright browser acceptance cover the placement engine and panel; latest run status must be checked before reporting a CI pass.
+- Unit and Playwright browser acceptance cover the placement engine and panel. Successful end-to-end validation is GitHub Actions run [#183](https://github.com/imtboss007/ARQENTRA/actions/runs/49142821132) on head `e7d1e6f6c749bdbeb7c857a21219c403bf2f0f4d`: 18 desktop/mobile emulation tests passed; static/unit/export/placement/review checks, Android asset staging, Gradle APK build and package-ID verification all passed.
 - Detailed review rules: docs/ENGINEERING_REVIEW.md.
+
+
+## 12. V7 end-to-end verification record
+
+- Successful GitHub Actions run [#183](https://github.com/imtboss007/ARQENTRA/actions/runs/49142821132) built the Capacitor Android debug APK after running browser and source checks.
+- Browser acceptance: 18/18 Playwright tests passed across desktop Chromium and Pixel 7 mobile emulation. This is browser emulation, not physical-device acceptance.
+- Android build: `BUILD SUCCESSFUL`; AAPT verified package `com.arqentra.space`.
+- APK artifact: `ARQENTRA-Android-Debug-APK`, artifact ID `16688536967`, 3,832,064 bytes, expires 2027-01-12.
+- APK SHA-256: `fc8b23e85944b413f273ae321ee4b37d184b48b353102479d30763d2d3539b8c`.
+- Browser evidence artifact: `ARQENTRA-Browser-Acceptance`, artifact ID `16687728530`; screenshots and test evidence from desktop / mobile emulation.
+- No physical Android/iOS device, actual furniture assembly STEP, live Panelizer import, structural test or manufacturing release has been verified.
