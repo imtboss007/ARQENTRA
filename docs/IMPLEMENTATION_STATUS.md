@@ -116,3 +116,16 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - No third-party animation, rendering or UI dependency was added.
 - Android asset staging now includes design-visuals.js and CI verifies the staged module.
 - SVG output is unit-tested for dimensions, unresolved components, invalid envelopes and label escaping. Screenshot-based desktop/tablet/Android visual regression remains outstanding.
+
+
+## 8. Manual schematic component assembly milestone — added to the Android feature branch
+
+- Expanded preliminary schedule quantities into individual envelope instances.
+- Added a dependency-free SVG isometric viewer with per-component selection, visibility, XYZ position, XYZ rotation and pointer dragging in the X/Y plane.
+- Manual transforms are keyed to schedule row and instance, reconciled when envelope dimensions or nominal board thickness changes, and saved locally per concept.
+- Project JSON now includes the editable assembly record; a separate component-placement CSV export is available.
+- Rows without positive dimensions and classified thickness remain unresolved rather than being guessed into solids.
+- Initial placements are a separated draft layout, not inferred final assembly positions. Draft and user-positioned are editing states, not engineering approval.
+- The viewer is a schematic rectangular-envelope editor, not CAD. It does not define joint geometry, mating faces, hardware, mechanisms, collision, clearance, load, stability or manufacturing validation. AgentCAD still exports the existing flat panel layout and does not consume this transform model.
+- Automated model / viewer tests and Android byte-for-byte asset staging checks are added. CI outcome is pending until the latest commit's workflows finish. Physical-device interaction and screenshot visual QA remain outstanding.
+- Detailed scope: docs/ASSEMBLY_EDITOR.md.
