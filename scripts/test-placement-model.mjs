@@ -9,6 +9,8 @@ const room={
 };
 const design={widthMM:1800,depthMM:600,heightMM:2200};
 let placement={xMM:100,yMM:100,rotationDeg:0,wallClearanceMM:100,doorwayClearanceMM:null};
+const untouched=model.validate(room,design,model.create());
+assert.equal(untouched.checks.find(c=>c.id==="room-boundary").status,"not_evaluated","Wall clearance must not default to zero");
 let result=model.validate(room,design,placement);
 assert.equal(result.status,"passed");
 assert.equal(result.footprintMM.width,1800);
@@ -33,6 +35,8 @@ assert.equal(result.checks.find(c=>c.id==="doorway-approach").status,"failed");
 result=model.validate(withDoor,design,{...placement,xMM:2500,yMM:1200,doorwayClearanceMM:800,rotationDeg:0});
 assert.equal(result.checks.find(c=>c.id==="doorway-approach").status,"passed");
 assert.match(model.planSvg(room,design,placement),/Schematic furniture placement/);
+assert.match(model.planSvg(room,design,{...placement,rotationDeg:90}),/FURNITURE · 90°/);
+assert.doesNotMatch(model.planSvg(room,design,{...placement,rotationDeg:90}),/transform="rotate/);
 assert.match(model.planSvg({},design,placement),/Placement plan unavailable/);
 const noRoom=model.validate({dimensions:{},elements:[]},design,placement);
 assert.equal(noRoom.status,"not_evaluated");
