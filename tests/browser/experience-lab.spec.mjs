@@ -109,3 +109,31 @@ test("experience picker adapts its layout to narrow screens",async({page})=>{
   else if(width<=950)expect(columns).toBe(3);
   else expect(columns).toBe(5);
 });
+
+test("furniture placement requires explicit clearances and detects room-boundary violations",async({page})=>{
+  await page.locator("#generateBtn").click();
+  const first=page.locator("#ideaGrid .idea").first();
+  await expect(first).toBeVisible();
+  await first.click();
+  await expect(page.locator("#furniturePlacementPlan svg")).toBeVisible();
+  await expect(page.locator("#furniturePlacementChecks li").filter({hasText:"Room boundary and ceiling"})).toHaveAttribute("data-status","not_evaluated");
+  await page.locator("#placementX").fill("100");
+  await page.locator("#placementY").fill("100");
+  await page.locator("#placementWallClearance").fill("100");
+  await page.locator("#placementWallClearance").dispatchEvent("change");
+  await expect(page.locator("#furniturePlacementChecks li").filter({hasText:"Room boundary and ceiling"})).toHaveAttribute("data-status","passed");
+  await page.locator("#placementRotation").selectOption("90");
+  await expect(page.locator("#furniturePlacementPlan svg")).toContainText("FURNITURE · 90°");
+  await page.locator("#placementX").fill("4100");
+  await page.locator("#placementX").dispatchEvent("change");
+  await expect(page.locator("#furniturePlacementChecks li").filter({hasText:"Room boundary and ceiling"})).toHaveAttribute("data-status","failed");
+  const downloadPromise=page.waitForEvent("download");
+  await page.locator("#exportJson").click();
+  const download=await downloadPromise;
+  const filePath=await download.path();
+  const {readFile}=await import("node:fs/promises");
+  const exported=JSON.parse(await readFile(filePath,"utf8"));
+  expect(exported.furniturePlacement).toMatchObject({xMM:4100,yMM:100,rotationDeg:90,wallClearanceMM:100});
+  expect(exported.placementReview.checks.find(item=>item.id==="room-boundary").status).toBe("failed");
+});
+
