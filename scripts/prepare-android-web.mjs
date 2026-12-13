@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 const root = process.cwd();
 const targetDir = resolve(root, "www");
-const assets = ["index.html", "room-model.js", "room-geometry-ui.js", "design-visuals.js"];
+const assets = ["index.html", "room-model.js", "room-geometry-ui.js", "design-visuals.js", "assembly-model.js", "assembly-viewer.js"];
 
 await mkdir(targetDir, { recursive: true });
 for (const name of assets) {
