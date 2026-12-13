@@ -96,3 +96,19 @@ The optional Experience Studio exposes ten isolated visual prototypes: particle 
 - [V7 section-by-section status](docs/V7_REQUIREMENTS_STATUS.md)
 
 The ten experiences are not a claim that the full V7 programme is complete. Furniture-family parametric assemblies, domain agents, source/licence verification, browser/device acceptance, performance profiling, accessibility and manufacturing validation remain open.
+
+## Application structure
+
+The browser shell is split into index.html, design-tokens.css, app.css and app.js. Room geometry, furniture visualisation, schematic component placement and the optional ten-scene Experience Studio are separate JavaScript/CSS modules. Android packaging byte-compares these assets before building the APK.
+
+## Browser acceptance
+
+Install dependencies and run:
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright runs the acceptance suite in desktop Chromium and Pixel 7 mobile emulation. CI uploads screenshots and traces from the tests. This is not a physical-device test.
