@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const start = html.indexOf("function csvCell(");
-const end = html.indexOf("\nfunction save()", start);
-assert.ok(start >= 0 && end > start, "Expected export functions in the app");
-const exportSource = html.slice(start, end);
+const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const start = app.indexOf("function csvCell(");
+const end = app.indexOf("\nfunction save()", start);
+assert.ok(start >= 0 && end > start, "Expected export functions in app.js");
+const exportSource = app.slice(start, end);
 const sample = {
   product: "ARQENTRA",
   selectedConcept: {
