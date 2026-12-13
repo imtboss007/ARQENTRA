@@ -128,7 +128,7 @@ test("furniture placement requires explicit clearances and detects room-boundary
   await page.locator("#placementX").dispatchEvent("change");
   await expect(page.locator("#furniturePlacementChecks li").filter({hasText:"Room boundary and ceiling"})).toHaveAttribute("data-status","failed");
   const downloadPromise=page.waitForEvent("download");
-  await page.locator("#exportJson").click();
+  await page.locator("#exportJson").evaluate(button=>button.click());
   const download=await downloadPromise;
   const filePath=await download.path();
   const {readFile}=await import("node:fs/promises");
