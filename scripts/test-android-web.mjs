@@ -17,5 +17,5 @@ const html = readFileSync(resolve(root, "www", "index.html"), "utf8");
 for (const name of ["app.js", "room-model.js", "room-geometry-ui.js", "design-visuals.js", "assembly-model.js", "assembly-viewer.js", "experience-lab.js"]) {
   assert.ok(html.includes('src="./' + name + '"'), "index.html does not load " + name);
 }
-for (const name of ["design-tokens.css", "app.css", "experience-lab.css"]) assert.ok(html.includes('href="./' + name + '"’), "index.html must load " + name);
+for (const name of ["design-tokens.css", "app.css", "experience-lab.css"]) assert.ok(html.includes('href="./' + name + '"'), "index.html must load " + name);
 console.log("ARQENTRA Android web assets passed: app, room geometry, assembly and Experience Lab assets are staged exactly.");
