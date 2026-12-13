@@ -37,7 +37,7 @@
     const design = data.design || {};
     const parts = Array.isArray(data.parts) ? data.parts : [];
     const placement = data.placementReview || null;
-    const assembly = data.assembly || null;
+    const assembly = data.assembly || {};
     const roomModel = data.roomModel || {};
     const roomDimensions = roomModel.dimensions || {};
     const hardware = Array.isArray(concept.hardware) ? concept.hardware : [];
