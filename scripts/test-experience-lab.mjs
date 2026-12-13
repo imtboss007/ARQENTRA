@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const require=createRequire(import.meta.url);
+const lab=require("../experience-lab.js");
+assert.equal(lab.experiences.length,10);
+assert.deepEqual(lab.experiences.map(x=>x.id),["particles","blueprint","gravity","exploded","jelly","road","flavor","photo","spiral","letter"]);
+assert.equal(lab.dotBudget(1280),90000);
+assert.equal(lab.dotBudget(390),18000);
+assert.equal(lab.revealClip(0),"inset(0 100% 0 0)");
+assert.equal(lab.revealClip(100),"inset(0 0% 0 0)");
+assert.equal(lab.revealClip(54),"inset(0 46% 0 0)");
+assert.equal(lab.escapeText("<room & furniture>"),"&lt;room &amp; furniture&gt;");
+const safe=lab.init(null); safe.destroy(); assert.equal(safe.getActive,undefined);
+console.log("ARQENTRA experience lab tests passed: all ten experience records, adaptive particle budget, reveal range and safe text escaping.");

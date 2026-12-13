@@ -42,3 +42,94 @@ For each entry below, GitHub repository metadata, the repository README, and the
 ## Remaining supplied sources
 
 All other named repositories, libraries, skills, commercial services, reference collections and ambiguous names in the V7 prompt remain **NOT INVESTIGATED** in this initial pass. Their count is not represented as a verified repository count. Duplicate names and repeated URLs must be deduplicated after identity checks.
+
+
+## Supplemental V7 source inventory — live repository metadata checks
+
+### Counting method
+
+The supplied source groups A–L contain **160 source-name mentions** when each group entry is counted once, including names repeated across groups and the explicit duplicate URL list in K. Basic name/alias normalisation produces **129 distinct labels**. These are prompt-label counts, not repository counts or capability counts.
+
+In addition to the original seven-repository shortlist above, the GitHub repository metadata endpoint was checked for the following **39 repository identities** named or directly implied by the supplied list. A successful metadata lookup verifies that a repository exists at that owner/name and records its default branch; it does **not** constitute a README, source-code, dependency or licence audit.
+
+| Repository | Default branch observed | Identity status | Licence/code review |
+|---|---|---|---|
+| Artleboss2/Veyra | main | Repository metadata found | Not inspected |
+| BangerSoul/EmberbirdOS | master | Repository metadata found | Not inspected |
+| xoureldeen/Vectras-VM-Android | master | Repository metadata found | Not inspected |
+| rhn-1k/QubeVM | main | Repository metadata found | Not inspected |
+| VirtualBox/virtualbox | main | Repository metadata found | Not inspected |
+| qemu/qemu | master | Repository metadata found | Not inspected |
+| google/android-emulator-container-scripts | master | Repository metadata found | Not inspected |
+| waydroid/waydroid | main | Repository metadata found | Not inspected |
+| OpenHands/OpenHands | main | Repository metadata found | Not inspected |
+| langchain-ai/langgraph | main | Repository metadata found | README/licence checked in the original shortlist |
+| nrwl/nx | master | Repository metadata found | Not inspected |
+| ag-ui-protocol/ag-ui | main | Repository metadata found | Not inspected |
+| supabase/supabase | master | Repository metadata found | Not inspected |
+| dexie/Dexie.js | master | Repository metadata found | Not inspected |
+| xyflow/xyflow | main | Repository metadata found | Official README reports MIT; full dependency audit not done |
+| temporalio/temporal | main | Repository metadata found | Not inspected |
+| microsoft/playwright | main | Repository metadata found | Not inspected |
+| vitest-dev/vitest | main | Repository metadata found | Not inspected |
+| renovatebot/renovate | main | Repository metadata found | Not inspected |
+| stoplightio/spectral | develop | Repository metadata found | Not inspected |
+| backstage/backstage | master | Repository metadata found | Not inspected |
+| vercel/turborepo | main | Repository metadata found | Not inspected |
+| microsoft/rushstack | main | Repository metadata found | Not inspected |
+| pbakaus/impeccable | main | Repository metadata found | Official skill source and Apache-2.0 metadata observed |
+| emilkowalski/skills | main | Repository metadata found | Official GitHub repository found; complete dependency review not done |
+| vercel-labs/agent-skills | main | Repository metadata found | README source found; full licence audit not done |
+| garrytan/gstack | main | Repository metadata found | Not inspected |
+| ruvnet/ruflo | main | Repository metadata found | Not inspected |
+| unclecode/crawl4ai | main | Repository metadata found | Not inspected |
+| D4Vinci/Scrapling | main | Repository metadata found | Not inspected |
+| ScrapeGraphAI/Scrapegraph-ai | main | Repository metadata found | Not inspected |
+| magicuidesign/magicui | main | Repository metadata found | Not inspected |
+| ibelick/motion-primitives | main | Repository metadata found | Official repository reports MIT; project docs say beta |
+| DavidHDev/react-bits | main | Repository metadata found | Official introduction states MIT + Commons Clause |
+| shadcn-ui/ui | main | Repository metadata found | Not inspected |
+| radix-ui/primitives | main | Repository metadata found | Not inspected |
+| mantinedev/mantine | master | Repository metadata found | Not inspected |
+| saadeghi/daisyui | master | Repository metadata found | Not inspected |
+| CopilotKit/CopilotKit | main | Repository metadata found | Not inspected |
+
+The original seven-repository shortlist and the 39 metadata checks above overlap on LangGraph. This gives **45 distinct repository identities observed across the two audits**. Only the original seven have a complete README/licence inspection recorded in the original shortlist; additional source reviews are still required before integration.
+
+### Supplied repository paths that did not resolve
+
+The GitHub metadata lookup returned 404 for the following exact repository paths:
+
+- BlissRoms-x86/BlissOS
+- android-x86/android-x86
+- powersync-ja/powersync
+
+These are marked **NOT FOUND AT SUPPLIED PATH**, not proof that the projects do not exist elsewhere. Confirm the official current owner/path before any integration.
+
+### Official visual and accessibility documentation reviewed
+
+- MDN CSS OKLCH reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch
+- W3C WAI reduced-motion technique C39: https://www.w3.org/WAI/WCAG22/Techniques/css/C39
+- W3C Understanding Animation from Interactions: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions
+- Three.js WebGLRenderer: https://threejs.org/docs/pages/WebGLRenderer
+- GSAP ScrollTrigger: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- React Bits official introduction and licence statement: https://www.reactbits.dev/get-started/introduction
+- Motion Primitives documentation: https://motion-primitives.com/docs
+- xyflow repository and MIT statement: https://github.com/xyflow/xyflow
+
+### Remaining source work — explicit NOT INVESTIGATED / NEEDS IDENTITY RESOLUTION
+
+The following supplied groups have not yet passed identity, source, licence and capability review. Search-result candidates are not counted as verified:
+
+- AI/design skills: Unslop, Taste Skill, UI UX Pro Max, UI Skills, VoltAgent/awesome-design-md, Hallmark, Anthropic Skills.
+- UI and interface libraries: Unlumen UI, SmoothUI, Generative UI, Skiper UI, Animmaster Lib, ThreeUI, Cult UI, Origin UI, Aceternity UI, Animate UI.
+- AI-native interface names: A2UI, Vercel AI SDK, SwarmVault, AnythingLLM, Khoj, AFFiNE, AppFlowy; CopilotKit, AG-UI, OpenHands, Ruflo and LangGraph need capability/licence review despite repository metadata hits.
+- Frontend packages: React Three Fiber, Drei, GSAP, React Hook Form, Zod, React Grid Layout, TanStack Table, TanStack Virtual, Apache ECharts; these require exact package/repository verification.
+- Crawling/search: Browser Use, Crawlee, Scrapy, Apify, SearXNG, OpenSERP, AnyCrawl and Agent Reach.
+- GTM/lead generation: CompanyScope MCP, OpenGTM, OpenProspector, OpenEnrich, OpenOutreach, Open Hunter, Company Contact Scraper, Radial Lead Scraper, BlitzProspector, Scout, GeoLeadScraper, DataForge, KeeLead, Leadgen, OpenBower, Bricks, Apollo, Reacher, OpenComps, Awesome GTM, Awesome AI Lead Generation and Treg.
+- Geospatial: Pelias, Photon, Overpass API, OSMnx, Locus and the broader OpenStreetMap tools collection.
+- Finance/property/business intelligence: OpenBB, OpenSanctions, Indian Banking Dashboard, BankPulse, Awesome Real Estate APIs, Global Property Price Data, House Prices Global, OpenAVMKit, World Company Database and OpenComps.
+- Knowledge/research/observability: SwarmVault, Open Prompt Gallery, Langfuse, Promptfoo, prompts.chat, YouMind, PromptHero and Medi Gen AI; AFFiNE, AppFlowy, AnythingLLM and Khoj need source/capability review.
+- Additional creative names: VoiceStudio and HyperFrames; Hallmark needs exact identity resolution.
+
+No package from this supplemental research was added to the ARQENTRA runtime. The present implementation uses native JavaScript, CSS and SVG and adds no visual-framework dependency.

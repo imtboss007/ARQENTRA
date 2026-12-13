@@ -70,3 +70,51 @@ No paid APIs or cloud keys are used by these handoffs. Local CAD installation an
 5. Add independent collision, stability, load, tipping and assembly-access checks.
 6. Build an optional local-only AI agent layer using verified, permissively licensed agent/model components; no hosted provider dependency.
 7. Validate AgentCAD and Panelizer handoffs in their actual applications on Windows and Linux before marking the toolchain production-ready.
+
+
+## Visual inspection modes
+
+The selected concept has three review modes:
+- Concept illustration.
+- Envelope blueprint with front and side dimensions.
+- Separated panel-envelope overview from the current preliminary schedule.
+
+These are design-review aids, not a CAD assembly, production drawing, nesting solution or CAM toolpath. See docs/CREATIVE_VISUAL_ENGINEERING.md.
+
+## Editable component assembly
+
+The current milestone adds a **manual schematic component viewer** after concept selection. Scheduled panel quantities expand into separate rectangular envelope instances; users can select, hide, drag, position in XYZ and rotate in XYZ. Draft transforms persist locally and are included in Project JSON; a separate component-placement CSV is available.
+
+The first layout is a separated draft arrangement, not a real assembled location. Unclassified frame / mechanism parts remain unresolved. The viewer is an SVG envelope editor, not a CAD kernel, and does not validate joints, collision, loads, stability, mechanism movement or manufacturing. See [assembly editor scope and limits](docs/ASSEMBLY_EDITOR.md).
+
+## V7 Creative Experience Studio
+
+The optional Experience Studio exposes ten isolated visual prototypes: particle scatter, blueprint reveal, gravity page, exploded component study, jelly cards, page-road fly-through, furniture finish spin, local photo tunnel, spiral gallery and letter portal. These are previews only and do not change the core project inputs, navigation or manufacturing brief. Canvas scenes start only when selected and pause when the document is hidden; reduced-motion preferences are respected. The desktop particle study uses up to 90,000 points and adapts to smaller viewports.
+
+- [Experience Studio implementation](experience-lab.js)
+- [V7 implementation gap register](docs/V7_GAP_REGISTER.md)
+- [V7 section-by-section status](docs/V7_REQUIREMENTS_STATUS.md)
+
+The ten experiences are not a claim that the full V7 programme is complete. Furniture-family parametric assemblies, domain agents, source/licence verification, browser/device acceptance, performance profiling, accessibility and manufacturing validation remain open.
+
+## Application structure
+
+The browser shell is split into index.html, design-tokens.css, app.css and app.js. Room geometry, furniture visualisation, schematic component placement and the optional ten-scene Experience Studio are separate JavaScript/CSS modules. Android packaging byte-compares these assets before building the APK.
+
+## Browser acceptance
+
+Install dependencies and run:
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright runs the acceptance suite in desktop Chromium and Pixel 7 mobile emulation. CI uploads screenshots and traces from the tests. This is not a physical-device test.
+
+## Measured-room placement and engineering review
+
+After choosing a concept, enter its X/Y origin inside the surveyed room, a 90-degree orientation and explicit wall clearance. The plan checks room boundary / ceiling, footprint overlap with recorded columns, obstructions and beams, plus a doorway approach zone when door data and a user-defined approach clearance are present. Unrecorded dimensions remain not evaluated. Placement and its review results are included in Project JSON.
+
+A multidisciplinary review panel then organises evidence across spatial planning, furniture design, fabrication, CAD/drawings, mechanisms, materials/procurement, safety/installation and quality/release. These are deterministic review roles, **not AI agents or professional sign-offs**. See [placement engine limits](docs/V7_GAP_REGISTER.md) and [review role definitions](docs/ENGINEERING_REVIEW.md).

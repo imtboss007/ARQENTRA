@@ -1,0 +1,9 @@
+{
+  "appId": "com.arqentra.space",
+  "appName": "ARQENTRA",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}

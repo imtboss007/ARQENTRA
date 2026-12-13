@@ -16,7 +16,7 @@
 | Capability | State in this commit | Evidence / boundary |
 |---|---|---|
 | Project / room brief | Implemented | Form fields in `index.html` |
-| Room dimensions | Implemented | Width, depth, height in mm |
+| Room dimensions | Implemented | Width, depth, height in mm; source and confidence captured separately |
 | Photo preview | Implemented | Browser object URL; no upload |
 | Budget input | Implemented | Range control and INR display |
 | Workshop profile | Implemented | Carpentry, welding, CNC, laser, stone/glass toggles |
@@ -95,3 +95,75 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - Panelizer positions are panel-centre coordinates; the exported panels lie flat with thickness along world Y. No sheet stock is invented.
 - AgentCAD panel geometry is a flat arrangement of rectangular solids. It is not a full assembled wardrobe / sofa / bed. No joint cuts, drilling, hardware, moving mechanism or load-bearing frame is created.
 - The browser-generated AgentCAD script function was exercised with a deterministic sample wardrobe payload and successfully executed by AgentCAD 0.8.5 in GitHub Actions, producing a non-empty STEP artifact. The actual project concept still needs to be exported from the app and run locally.
+
+
+## 6. Room geometry editor milestone — added to the Android feature branch
+
+- Structured room-model schema version 1 stores internal width, depth and ceiling height, measurement provenance, confidence, and optional doors, windows, columns, beams and fixed obstructions.
+- Manual editor supports wall-based opening offsets and window sill height, plus X/Y footprint coordinates and bottom elevation for fixed features.
+- A schematic plan view renders only entered geometry. It is not a scan or automatic reconstruction.
+- Geometry checks report passed, failed, warning or not evaluated. Missing dimensions remain null and are not guessed.
+- Project JSON includes the complete roomModel record. The existing OpenPlan3D shell-only handoff is unchanged because its opening/column mapping has not been re-verified.
+- Automated coverage is added in scripts/test-room-model.mjs; check workflow results on the commit containing this milestone.
+
+
+## 7. Visual engineering milestone — blueprint and panel-envelope views
+
+- Added three furniture inspection modes: existing concept illustration, envelope blueprint and separated panel-envelope overview.
+- Blueprint projections use live editable furniture width, depth and height. They are concept-level projections, not production drawings.
+- Panel spread visualises the preliminary part schedule. Frame / mechanism items without classified thickness remain explicitly listed as not modelled.
+- Added responsive view-mode controls, keyboard focus treatment, reduced-motion handling and SVG label escaping.
+- No third-party animation, rendering or UI dependency was added.
+- Android asset staging now includes design-visuals.js and CI verifies the staged module.
+- SVG output is unit-tested for dimensions, unresolved components, invalid envelopes and label escaping. Screenshot-based desktop/tablet/Android visual regression remains outstanding.
+
+
+## 8. Manual schematic component assembly milestone — added to the Android feature branch
+
+- Expanded preliminary schedule quantities into individual envelope instances.
+- Added a dependency-free SVG isometric viewer with per-component selection, visibility, XYZ position, XYZ rotation and pointer dragging in the X/Y plane.
+- Manual transforms are keyed to schedule row and instance, reconciled when envelope dimensions or nominal board thickness changes, and saved locally per concept.
+- Project JSON now includes the editable assembly record; a separate component-placement CSV export is available.
+- Rows without positive dimensions and classified thickness remain unresolved rather than being guessed into solids.
+- Initial placements are a separated draft layout, not inferred final assembly positions. Draft and user-positioned are editing states, not engineering approval.
+- The viewer is a schematic rectangular-envelope editor, not CAD. It does not define joint geometry, mating faces, hardware, mechanisms, collision, clearance, load, stability or manufacturing validation. AgentCAD still exports the existing flat panel layout and does not consume this transform model.
+- Automated model / viewer tests and Android byte-for-byte asset staging checks are added. CI outcome is pending until the latest commit's workflows finish. Physical-device interaction and screenshot visual QA remain outstanding.
+- Detailed scope: docs/ASSEMBLY_EDITOR.md.
+
+
+## 9. V7 Experience Studio and browser acceptance
+
+- Added ten optional visual prototypes in experience-lab.js: particle scatter, blueprint reveal, gravity page, exploded component study, jelly cards, page road, furniture finish spin, local photo tunnel, spiral gallery and letter portal.
+- Desktop-sized canvas uses 90,000 points; smaller viewports use an 18,000-point budget. Canvas scenes activate only when selected and pause while the document is hidden.
+- The photo tunnel reuses the local room-photo preview; it does not upload the image.
+- Added Playwright 1.66.0 desktop Chromium and Pixel 7 mobile-emulation tests. Coverage includes all ten scenes, key scene interactions, reduced motion, local image usage, the assembly viewer and responsive picker layout.
+- CI includes screenshot / trace artifact upload. Passing emulation tests are not physical Android acceptance.
+
+## 10. Application asset modularisation
+
+- Extracted the inline style block to design-tokens.css and app.css.
+- Extracted the main application controller into app.js.
+- Kept room model, room geometry UI, design visuals, schematic assembly model/viewer and Experience Studio in their own files.
+- Android staging copies all assets and compares source/staged bytes.
+- The page entry point is now approximately 20 KB instead of approximately 85 KB. This is a structural split only; the concept catalogue and portions of the main controller are still coupled and need further domain-level extraction.
+
+## 11. Measured-room furniture placement and eight-role review
+
+- Added a placement model for room-coordinate furniture origin (X/Y), 0/90/180/270-degree footprint orientation, vertical elevation and explicit wall / skirting clearance.
+- The plan checks room boundary / ceiling, bounding-footprint overlap with measured columns / obstructions / beams, and doorway approach corridors only when door measurements and a user-supplied approach clearance exist.
+- Missing dimensions and blank clearances remain not evaluated. Placement is stored per selected concept and exported in Project JSON with the check results.
+- Added an eight-role deterministic review panel (spatial, furniture, fabrication, CAD/drawing, mechanism, materials/procurement, safety/installation, QA/release) with statuses, evidence notes and next actions.
+- The review module is not an AI multi-agent runtime or professional sign-off. It deliberately reports missing structural, kinematic, ergonomic, sourcing, production drawing and independent inspection evidence.
+- Unit and Playwright browser acceptance cover the placement engine and panel. Successful end-to-end validation is GitHub Actions run [#183](https://github.com/imtboss007/ARQENTRA/actions/runs/49142821132) on head `e7d1e6f6c749bdbeb7c857a21219c403bf2f0f4d`: 18 desktop/mobile emulation tests passed; static/unit/export/placement/review checks, Android asset staging, Gradle APK build and package-ID verification all passed.
+- Detailed review rules: docs/ENGINEERING_REVIEW.md.
+
+
+## 12. V7 end-to-end verification record
+
+- Successful GitHub Actions run [#183](https://github.com/imtboss007/ARQENTRA/actions/runs/49142821132) built the Capacitor Android debug APK after running browser and source checks.
+- Browser acceptance: 18/18 Playwright tests passed across desktop Chromium and Pixel 7 mobile emulation. This is browser emulation, not physical-device acceptance.
+- Android build: `BUILD SUCCESSFUL`; AAPT verified package `com.arqentra.space`.
+- APK artifact: `ARQENTRA-Android-Debug-APK`, artifact ID `16688536967`, 3,832,064 bytes, expires 2027-01-12.
+- APK SHA-256: `fc8b23e85944b413f273ae321ee4b37d184b48b353102479d30763d2d3539b8c`.
+- Browser evidence artifact: `ARQENTRA-Browser-Acceptance`, artifact ID `16687728530`; screenshots and test evidence from desktop / mobile emulation.
+- No physical Android/iOS device, actual furniture assembly STEP, live Panelizer import, structural test or manufacturing release has been verified.
