@@ -17,5 +17,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate static application
-        run: node scripts/validate.mjs
+      - name: Validate static application and export handoffs
+        run: |
+          node scripts/validate.mjs
+          node scripts/test-exports.mjs
+      - name: Set up Python for generated CAD example syntax
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile AgentCAD example script
+        run: python -m py_compile examples/agentcad/panel_layout_example.py
