@@ -22,6 +22,7 @@ jobs:
           node scripts/validate.mjs
           node scripts/test-exports.mjs
           node scripts/test-room-model.mjs
+          node scripts/test-placement-model.mjs
           node scripts/test-design-visuals.mjs
           node scripts/test-assembly.mjs
           node scripts/test-experience-lab.mjs
