@@ -1,0 +1,20 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+assert.match(html, /<title>ARQENTRA/);
+assert.match(html, /<main[^>]+id="studio"/);
+for (const id of ["roomType","roomW","roomD","roomH","budget","roomPhoto","generateBtn","ideaGrid","build-pack","exportJson","exportCsv","exportDxf","printPack"]) {
+  assert.ok(html.includes('id="' + id + '"'), "Missing required UI element: " + id);
+}
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+assert.ok(scripts.length > 0, "Expected an inline application script");
+for (const [index, match] of scripts.entries()) {
+  // Parse only; do not execute browser code in CI.
+  new Function(match[1]);
+  console.log("Inline script " + (index + 1) + ": syntax OK");
+}
+for (const token of ["localStorage", "URL.createObjectURL", "application/dxf", "text/csv", "prefers-reduced-motion"]) {
+  assert.ok(html.includes(token), "Missing expected implementation marker: " + token);
+}
+console.log("ARQENTRA static checks passed.");
