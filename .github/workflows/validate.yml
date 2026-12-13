@@ -21,6 +21,7 @@ jobs:
         run: |
           node scripts/validate.mjs
           node scripts/test-exports.mjs
+          node scripts/test-room-model.mjs
           node scripts/generate-agentcad-smoke.mjs
       - name: Set up Python for generated CAD example syntax
         uses: actions/setup-python@v5

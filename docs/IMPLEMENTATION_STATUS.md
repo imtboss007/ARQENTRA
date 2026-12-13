@@ -16,7 +16,7 @@
 | Capability | State in this commit | Evidence / boundary |
 |---|---|---|
 | Project / room brief | Implemented | Form fields in `index.html` |
-| Room dimensions | Implemented | Width, depth, height in mm |
+| Room dimensions | Implemented | Width, depth, height in mm; source and confidence captured separately |
 | Photo preview | Implemented | Browser object URL; no upload |
 | Budget input | Implemented | Range control and INR display |
 | Workshop profile | Implemented | Carpentry, welding, CNC, laser, stone/glass toggles |
@@ -95,3 +95,13 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - Panelizer positions are panel-centre coordinates; the exported panels lie flat with thickness along world Y. No sheet stock is invented.
 - AgentCAD panel geometry is a flat arrangement of rectangular solids. It is not a full assembled wardrobe / sofa / bed. No joint cuts, drilling, hardware, moving mechanism or load-bearing frame is created.
 - The browser-generated AgentCAD script function was exercised with a deterministic sample wardrobe payload and successfully executed by AgentCAD 0.8.5 in GitHub Actions, producing a non-empty STEP artifact. The actual project concept still needs to be exported from the app and run locally.
+
+
+## 6. Room geometry editor milestone — added to the Android feature branch
+
+- Structured room-model schema version 1 stores internal width, depth and ceiling height, measurement provenance, confidence, and optional doors, windows, columns, beams and fixed obstructions.
+- Manual editor supports wall-based opening offsets and window sill height, plus X/Y footprint coordinates and bottom elevation for fixed features.
+- A schematic plan view renders only entered geometry. It is not a scan or automatic reconstruction.
+- Geometry checks report passed, failed, warning or not evaluated. Missing dimensions remain null and are not guessed.
+- Project JSON includes the complete roomModel record. The existing OpenPlan3D shell-only handoff is unchanged because its opening/column mapping has not been re-verified.
+- Automated coverage is added in scripts/test-room-model.mjs; check workflow results on the commit containing this milestone.

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.match(html, /<title>ARQENTRA/);
 assert.match(html, /<main[^>]+id="studio"/);
-for (const id of ["roomType","roomW","roomD","roomH","budget","priority","constraints","roomPhoto","generateBtn","ideaGrid","build-pack","exportJson","exportCsv","exportDxf","printPack","exportOpenPlan","exportAgentCad","exportPanelizer","panelThickness"]) {
+for (const id of ["roomType","roomW","roomD","roomH","roomDimensionSource","roomDimensionConfidence","geometryEditor","addDoor","addWindow","addColumn","addBeam","addObstruction","roomGeometryList","roomGeometryStatus","roomPlanSvg","budget","priority","constraints","roomPhoto","generateBtn","ideaGrid","build-pack","exportJson","exportCsv","exportDxf","printPack","exportOpenPlan","exportAgentCad","exportPanelizer","panelThickness"]) {
   assert.ok(html.includes('id="' + id + '"'), "Missing required UI element: " + id);
 }
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
@@ -16,5 +16,12 @@ for (const [index, match] of scripts.entries()) {
 }
 for (const token of ["localStorage", "URL.createObjectURL", "application/dxf", "text/csv", "prefers-reduced-motion","priorityWords","activeFloorId","rooms","walls","from build123d import Align, Box, Compound, Pos","show_object(Compound(children=solids))","format:\"panelizer\"","downloadPanelizer"]) {
   assert.ok(html.includes(token), "Missing expected implementation marker: " + token);
+}
+for (const path of ["../room-model.js", "../room-geometry-ui.js"]) {
+  const source = readFileSync(new URL(path, import.meta.url), "utf8");
+  new Function(source);
+}
+for (const token of ["ARQENTRA_ROOM_MODEL", "ARQENTRA_ROOM_GEOMETRY", "validateRoomModel", "dimensionProvenance"]) {
+  assert.ok(html.includes(token) || readFileSync(new URL("../room-model.js", import.meta.url), "utf8").includes(token), "Missing room geometry marker: " + token);
 }
 console.log("ARQENTRA static checks passed.");
