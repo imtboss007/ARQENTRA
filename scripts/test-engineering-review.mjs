@@ -4,7 +4,7 @@ const require=createRequire(import.meta.url);
 const engine=require("../engineering-review.js");
 const empty=engine.build({});
 assert.equal(empty.isAI,false);
-assert.equal(empty.status,"warning");
+assert.equal(empty.status,"not_evaluated");
 assert.equal(empty.roles.length,8);
 const review=engine.build({
  concept:{title:"Wardrobe with swing-out desk",type:"Transformable wardrobe",materials:"BWP plywood / steel",features:["Swing-out desk","Pivot mechanism"],hardware:["Rated hinge pair"]},
