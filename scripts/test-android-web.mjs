@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const assets = ["index.html", "room-model.js", "room-geometry-ui.js", "design-visuals.js"];
+const assets = ["index.html", "room-model.js", "room-geometry-ui.js", "design-visuals.js", "assembly-model.js", "assembly-viewer.js"];
 
 for (const name of assets) {
   const source = resolve(root, name);
@@ -14,7 +14,7 @@ for (const name of assets) {
 }
 
 const html = readFileSync(resolve(root, "www", "index.html"), "utf8");
-for (const name of ["room-model.js", "room-geometry-ui.js"]) {
+for (const name of ["room-model.js", "room-geometry-ui.js", "assembly-model.js", "assembly-viewer.js"]) {
   assert.ok(html.includes('src="./' + name + '"'), "index.html does not load " + name);
 }
-console.log("ARQENTRA Android web assets passed: index.html and both room geometry modules are staged exactly.");
+console.log("ARQENTRA Android web assets passed: index.html, room geometry modules and assembly viewer modules are staged exactly.");
