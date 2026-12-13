@@ -2,11 +2,14 @@ import { copyFile, mkdir, access } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const source = resolve(root, "index.html");
 const targetDir = resolve(root, "www");
-const target = resolve(targetDir, "index.html");
+const assets = ["index.html", "room-model.js", "room-geometry-ui.js"];
 
-await access(source);
 await mkdir(targetDir, { recursive: true });
-await copyFile(source, target);
-console.log("Prepared ARQENTRA web entry point for Capacitor:", target);
+for (const name of assets) {
+  const source = resolve(root, name);
+  const target = resolve(targetDir, name);
+  await access(source);
+  await copyFile(source, target);
+  console.log("Prepared ARQENTRA Capacitor asset:", target);
+}
