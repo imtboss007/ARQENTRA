@@ -8,14 +8,14 @@
   function pos(value){const n=num(value);return n!==null&&n>0?n:null}
   function nonNegative(value,fallback){const n=num(value);return n!==null&&n>=0?n:fallback}
   function safe(value){return String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}
-  function create(){return {schemaVersion:1,units:"mm",xMM:null,yMM:null,rotationDeg:0,wallClearanceMM:0,doorwayClearanceMM:null,elevationMM:0,source:"user-editable"}}
+  function create(){return {schemaVersion:1,units:"mm",xMM:null,yMM:null,rotationDeg:0,wallClearanceMM:null,doorwayClearanceMM:null,elevationMM:0,source:"user-editable"}}
   function normalize(value){
     const input=value||{},allowed=[0,90,180,270],rotation=num(input.rotationDeg);
     return {
       schemaVersion:1,units:"mm",
       xMM:num(input.xMM),yMM:num(input.yMM),
       rotationDeg:allowed.includes(rotation)?rotation:0,
-      wallClearanceMM:nonNegative(input.wallClearanceMM,0),
+      wallClearanceMM:nonNegative(input.wallClearanceMM,null),
       doorwayClearanceMM:nonNegative(input.doorwayClearanceMM,null),
       elevationMM:nonNegative(input.elevationMM,0),
       source:"user-editable"
@@ -45,7 +45,7 @@
     const productW=pos(design&&design.widthMM),productD=pos(design&&design.depthMM),productH=pos(design&&design.heightMM);
     const rotated=input.rotationDeg%180!==0;
     const footprintW=rotated?productD:productW,footprintD=rotated?productW:productD;
-    const x=input.xMM,y=input.yMM,z=input.elevationMM||0,clearance=input.wallClearanceMM||0;
+    const x=input.xMM,y=input.yMM,z=input.elevationMM||0,clearance=input.wallClearanceMM;
     const rect={x:x,y:y,width:footprintW,depth:footprintD};
     const checks=[];
     function add(id,label,status,message,details){checks.push({id,label,status,message,details:details||null})}
@@ -58,8 +58,8 @@
     if(input.xMM===null||input.yMM===null){
       add("furniture-position","Furniture position","not_evaluated","Enter X and Y from the south-west internal room corner.");
     }
-    let boundaryStatus="not_evaluated",boundaryMessage="Room and furniture envelopes or placement coordinates are incomplete.";
-    if(roomReady&&productW&&productD&&input.xMM!==null&&input.yMM!==null){
+    let boundaryStatus="not_evaluated",boundaryMessage=input.wallClearanceMM===null?"Enter a surveyed wall/skirting clearance; zero must be entered explicitly if no clearance is required.":"Room, furniture envelope or placement coordinates are incomplete.";
+    if(roomReady&&productW&&productD&&input.xMM!==null&&input.yMM!==null&&clearance!==null){
       const inBounds=x>=clearance&&y>=clearance&&x+footprintW<=width-clearance&&y+footprintD<=depth-clearance&&z>=0&&z+productH<=ceiling;
       boundaryStatus=inBounds?"passed":"failed";
       boundaryMessage=inBounds?"Furniture envelope is within the room and entered wall-clearance offset.":"Furniture envelope crosses the room boundary, violates the entered wall clearance or exceeds ceiling height.";
@@ -130,8 +130,8 @@
     });
     if(hasPosition){
       const cls=result.checks.some(c=>c.status==="failed")?"placement-furniture failed":"placement-furniture";
-      out.push('<rect x="'+fx+'" y="'+fy+'" width="'+(w*scale)+'" height="'+(d*scale)+'" class="'+cls+'" transform="rotate('+p.rotationDeg+' '+(fx+w*scale/2)+' '+(fy+d*scale/2)+')"/>');
-      out.push('<text x="'+(fx+w*scale/2)+'" y="'+(fy+d*scale/2)+'" text-anchor="middle" class="placement-furniture-label">FURNITURE</text>');
+      out.push('<rect x="'+fx+'" y="'+fy+'" width="'+(w*scale)+'" height="'+(d*scale)+'" class="'+cls+'" />');
+      out.push('<text x="'+(fx+w*scale/2)+'" y="'+(fy+d*scale/2)+'" text-anchor="middle" class="placement-furniture-label">FURNITURE · '+p.rotationDeg+'°</text>');
     }else out.push('<text x="360" y="220" text-anchor="middle" class="placement-muted">Enter X / Y to place the furniture envelope.</text>');
     out.push('<text x="20" y="420" class="placement-muted">Origin (0,0) · south-west internal corner · schematic plan only</text></svg>');
     return out.join("");
