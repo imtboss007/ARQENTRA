@@ -68,7 +68,7 @@
         road:'<div class="experience-canvas-frame"><canvas class="experience-canvas" id="experienceCanvas" role="img" aria-label="Animated perspective road moving toward a sunset"></canvas><div class="experience-canvas-meta"><strong>SPATIAL DRIVE</strong><span>Concept fly-through · no route data</span></div><button type="button" class="secondary road-toggle" id="roadToggle">Pause journey</button></div>',
         flavor:'<div class="finish-spin-stage"><div class="finish-spin-object" id="finishSpinObject"><div class="finish-face finish-front"><span>ARQENTRA</span><strong>FORM / FUNCTION</strong></div><div class="finish-face finish-side"></div><div class="finish-face finish-top"></div></div><label class="finish-selector">Material finish<select id="finishSelector"><option value="oak">Natural oak</option><option value="walnut">Smoked walnut</option><option value="graphite">Graphite laminate</option><option value="clay">Warm clay laminate</option><option value="steel">Brushed metal</option></select></label><p class="finish-label" id="finishLabel">Natural oak · matte clear coat · illustrative only</p></div>',
         photo:'<div class="experience-canvas-frame"><canvas class="experience-canvas" id="experienceCanvas" role="img" aria-label="Tunnel effect using the locally previewed room photograph when available"></canvas><div class="experience-canvas-meta"><strong>LOCAL PHOTO TUNNEL</strong><span id="photoTunnelStatus">Checking local room preview…</span></div></div>',
-        spiral:'<div class="spiral-gallery-stage"><div class="spiral-gallery" id="spiralGallery"><div class="spiral-card">01 <strong>ROOM</strong></div><div class="spiral-card">02 <strong>IDEA</strong></div><div class="spiral-card">03 <strong>FORM</strong></div><div class="spiral-card">04 <strong>DETAIL</strong></div><div class="spiral-card">05 <strong>BUILD</strong></div><div class="spiral-card">06 <strong>REFINE</strong></div></div><p>Concept sequence · rotate with touch or pointer</p></div>',
+        spiral:'<div class="spiral-gallery-stage"><div class="spiral-gallery" id="spiralGallery"><div class="spiral-card" style="--i:0">01 <strong>ROOM</strong></div><div class="spiral-card" style="--i:1">02 <strong>IDEA</strong></div><div class="spiral-card" style="--i:2">03 <strong>FORM</strong></div><div class="spiral-card" style="--i:3">04 <strong>DETAIL</strong></div><div class="spiral-card" style="--i:4">05 <strong>BUILD</strong></div><div class="spiral-card" style="--i:5">06 <strong>REFINE</strong></div></div><button type="button" class="secondary spiral-toggle" id="spiralToggle">Spin gallery</button><p>Concept sequence · drag to rotate manually</p></div>',
         letter:'<div class="letter-portal-stage"><div class="letter-portal-frame"><span class="letter-overline">A NOTE FROM THE STUDIO</span><div class="letter-portal-mark">A</div><h3 id="letterProjectName">A better use of space.</h3><p id="letterProjectBrief">Good design starts with a measured room, a clear intention and the freedom to rethink what one object can do.</p><span class="letter-signature">ARQENTRA / SPACE TO MAKE</span></div></div>'
       };
       return scenes[id] || '<div class="experience-placeholder">Choose an experience to preview.</div>';
@@ -124,6 +124,7 @@
       context=canvas.getContext("2d");
       if(!context)return;
       const stage=canvas.parentElement;
+      if(resizeHandler)window.removeEventListener("resize",resizeHandler);
       function resize(){
         const width=Math.max(320,stage.clientWidth||720),height=Math.max(240,Math.min(440,width*.57));
         const ratio=Math.min(1.5,window.devicePixelRatio||1);
@@ -175,8 +176,9 @@
         object.addEventListener("pointermove",function(event){if(reduced)return;const rect=object.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;object.style.setProperty("--ry",(x-.5)*36+"deg");object.style.setProperty("--rx",(.5-y)*20+"deg")});
         object.addEventListener("pointerleave",function(){object.style.setProperty("--ry","-18deg");object.style.setProperty("--rx","-8deg")});
       } else if(id==="spiral"){
-        const gallery=$("#spiralGallery");let down=null;
-        gallery.addEventListener("pointerdown",event=>{down={x:event.clientX,rotation:finiteStyle(gallery,"--spin")};gallery.setPointerCapture(event.pointerId)});
+        const gallery=$("#spiralGallery"),toggle=$("#spiralToggle");let down=null;
+        toggle.addEventListener("click",function(){const active=gallery.classList.toggle("spiral-spinning");toggle.textContent=active?"Pause spin":"Spin gallery"});
+        gallery.addEventListener("pointerdown",event=>{gallery.classList.remove("spiral-spinning");toggle.textContent="Spin gallery";down={x:event.clientX,rotation:finiteStyle(gallery,"--spin")};gallery.setPointerCapture(event.pointerId)});
         gallery.addEventListener("pointermove",event=>{if(!down)return;gallery.style.setProperty("--spin",down.rotation+(event.clientX-down.x)*.5+"deg")});
         gallery.addEventListener("pointerup",()=>{down=null});gallery.addEventListener("pointercancel",()=>{down=null});
       } else if(id==="letter"){
@@ -198,6 +200,10 @@
       description.textContent=item.description+(reduced?" Motion-reduction preference detected; previews use a static or low-motion state.":"");
       buttons.forEach(function(button){const active=button.dataset.experience===id;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
       preview.innerHTML=trustedMarkup(id);
+      if(id==="exploded"){
+        const source=document.querySelector("#assemblyVisual svg"),stage=$(".experience-exploded-stage");
+        if(source&&stage){stage.innerHTML="";const clone=source.cloneNode(true);clone.classList.add("experience-exploded-real");stage.appendChild(clone);const note=document.createElement("p");note.className="experience-exploded-caption";note.textContent="Current component envelopes · their editable positions are shown above. Not a verified assembly.";stage.appendChild(note)}
+      }
       if(id==="particles"||id==="road"||id==="photo")initCanvas(id);
       bindScene(id);
     }
