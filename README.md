@@ -80,3 +80,9 @@ The selected concept has three review modes:
 - Separated panel-envelope overview from the current preliminary schedule.
 
 These are design-review aids, not a CAD assembly, production drawing, nesting solution or CAM toolpath. See docs/CREATIVE_VISUAL_ENGINEERING.md.
+
+## Editable component assembly
+
+The current milestone adds a **manual schematic component viewer** after concept selection. Scheduled panel quantities expand into separate rectangular envelope instances; users can select, hide, drag, position in XYZ and rotate in XYZ. Draft transforms persist locally and are included in Project JSON; a separate component-placement CSV is available.
+
+The first layout is a separated draft arrangement, not a real assembled location. Unclassified frame / mechanism parts remain unresolved. The viewer is an SVG envelope editor, not a CAD kernel, and does not validate joints, collision, loads, stability, mechanism movement or manufacturing. See [assembly editor scope and limits](docs/ASSEMBLY_EDITOR.md).
