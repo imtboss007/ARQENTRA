@@ -132,6 +132,7 @@
         canvas.style.width="100%";canvas.style.height=height+"px";
         context.setTransform(ratio,0,0,ratio,0,0);
         canvas.dataset.cssWidth=String(width);canvas.dataset.cssHeight=String(height);
+        const meta=canvas.parentElement.querySelector(".experience-canvas-meta strong");if(meta&&id==="particles")meta.textContent=dotBudget(width).toLocaleString("en-IN")+" POINTS";
         paint(0);
       }
       function paint(time){
