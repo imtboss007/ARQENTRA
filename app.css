@@ -166,3 +166,27 @@
 @media(max-width:850px){.placement-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.placement-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.placement-checks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.placement-lab *{transition:none!important;animation:none!important}}
+
+/* Multidisciplinary evidence review board */
+.engineering-review{border-top:1px solid var(--line);padding-top:18px}
+.engineering-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:11px}
+.engineering-review-head h3{margin:0 0 4px}
+.engineering-review-head p{font-size:10px;line-height:1.55;color:var(--muted);margin:0;max-width:720px}
+.review-status{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:#f4f1ea;font-size:9px;font-weight:800;color:#6b6255;text-transform:uppercase;letter-spacing:.06em}
+.review-status[data-status="failed"]{background:#f8e9e3;color:#8b4734;border-color:#e5c5b8}
+.review-status[data-status="warning"]{background:#f7f0df;color:#806331;border-color:#e8dcbf}
+.review-status[data-status="passed"]{background:#edf3e9;color:#46603e;border-color:#d5dfcd}
+.engineering-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.review-role{border:1px solid var(--line);background:#fbfaf7;border-radius:10px;padding:11px;min-width:0}
+.review-role-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.review-role-head strong{display:block;font-size:10px;color:var(--ink)}
+.review-role-head small{display:block;font-size:8px;color:var(--muted);margin-top:3px}
+.review-role-status{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#6e665a;white-space:nowrap}
+.review-role[data-status="failed"]{border-color:#ddb5a7;background:#fbf0eb}
+.review-role[data-status="warning"]{border-color:#e6d6b2;background:#fbf6e9}
+.review-role[data-status="passed"]{border-color:#cfddc7;background:#f1f5ee}
+.review-role-findings{display:grid;gap:6px;margin-top:8px}
+.review-finding{border-top:1px solid var(--line);padding-top:6px;font-size:8px;line-height:1.5;color:var(--muted)}
+.review-finding strong{color:var(--ink)}
+.review-finding em{display:block;color:#8a6a3d;font-style:normal;margin-top:3px}
+@media(max-width:520px){.engineering-review-head{flex-direction:column}.engineering-review-grid{grid-template-columns:1fr}}
