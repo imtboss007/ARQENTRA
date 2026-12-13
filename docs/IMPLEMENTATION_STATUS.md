@@ -1,6 +1,6 @@
 # ARQENTRA — implementation and verification status
 
-**Snapshot:** initial MVP commit on `main`  
+**Snapshot:** AgentCAD / Panelizer handoff feature branch; not merged  
 **Application scope:** interior design, spatial planning and transformable-furniture invention.
 
 ## 1. Repository audit
@@ -24,13 +24,13 @@
 | Transformable furniture | Implemented | Concept entries include wardrobe/desk, sofa/desk/dining wing, storage bed, expandable dining, wall bed/desk, etc. |
 | Budget-fit ranking | Implemented | Rule-based estimate and budget comparison |
 | Editable product envelope | Implemented | Width, depth, height fields |
-| Preliminary part schedule | Implemented | Generated from concept envelope; not certified |
+| Preliminary part schedule | Implemented with nominal thickness classification | Explicit material thicknesses are used; unspecified board parts use selected default; frames/mechanisms remain TBC |
 | Hardware list | Implemented | Preliminary generic hardware schedule |
 | Workshop sequence | Implemented | Generic planning sequence |
 | Project JSON | Implemented | Browser download |
 | Cut-list CSV | Implemented | Browser download |
-| DXF | Implemented with limitations | Schematic furniture footprint only |
-| OpenPlan3D room-shell JSON | Implemented from documented schema | Four-wall room shell, floor and room metadata; openings and columns are not invented |
+| DXF | Implemented with limitations | Rectangular panel outlines and labels; no holes, kerf, grain or CAM |
+| OpenPlan3D room-shell JSON | Implemented from documented schema | Four-wall room shell, floor and room metadata; openings and columns are not invented |\n| Panelizer project JSON | Implemented from inspected source schema | Version-1 panel design with panel dimensions, thickness, positions, material identity and grain; no stock inventory assumed |\n| AgentCAD build123d script | Implemented as local handoff | Self-contained Python script creates separate panel-envelope solids; AgentCAD CLI must be installed locally to produce STEP |\n| Frame / mechanism CAD | Not modelled | Unspecified rail, frame, steel and mechanism members are excluded and called out for separate engineering |
 | Room priority and site constraints | Implemented | Priority influences concept ranking; notes travel into project JSON and build brief |
 | Print / PDF | Implemented | Browser print dialog |
 | Local persistence | Implemented with limitations | Brief stored in localStorage; photo is not persisted |
@@ -44,7 +44,7 @@
 
 The supplied V7 register contains heterogeneous entries (repositories, products, commercial services, skill collections and named tools) and duplicate entries. They must be counted by verified identity and type, not treated as one flat repository list.
 
-No external application source code is embedded. A format-level OpenPlan3D handoff is implemented from its published web-project JSON guide; that is interoperability, not an embedded editor. Other candidate integrations remain under evaluation:
+No external application source code is embedded. File-format handoffs are implemented against the inspected OpenPlan3D and Panelizer schemas. AgentCAD integration is a local generated-script handoff, not a browser-hosted CAD engine. The remaining candidates are still under evaluation:
 
 - LangGraph — potential stateful workflow orchestration.
 - LiteReality-Agent — potential scanned-room reconstruction; input hardware and licence details require review.
@@ -68,7 +68,7 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - GitHub file creation returned commit SHA: `3fb6a63840ba3934be5b2163c7a00bfd86e05e49`.
 - GitHub Actions run [#1](https://github.com/imtboss007/ARQENTRA/actions/runs/49099648148) for head commit `8b3a9aae058d11c8998a7f24ad0423d1a3e3075d` completed with **success**. The `static-checks` job passed checkout, Node setup and `node scripts/validate.mjs`.
 - The Node validation parses the inline JavaScript without executing browser code and checks required UI elements and implementation markers.
-- No interactive browser runtime, mobile device, visual regression, downloaded-file integrity or manufacturing test has yet been executed. Therefore UI / export behaviour is not marked as browser- or engineering-verified.
+- GitHub Actions is being extended on this feature branch to run the static app checks, exercise CSV / DXF / AgentCAD / Panelizer export functions with deterministic test data, and compile the checked-in Python example.\n- No live browser, actual AgentCAD STEP run, Panelizer import session, mobile device, visual regression or manufacturing test has yet been executed. These remain explicit release gates.
 
 ## 6. Priority next steps
 
@@ -80,3 +80,15 @@ These are candidates, not verified dependencies of this application. Reuse requi
 6. Add real cost tables with editable local supplier rates, source and update date.
 7. Build independent validation for clearances, collisions, tipping, mechanism travel and assembly access.
 8. Add a second validation path and test evidence before labelling outputs fabrication-ready.
+
+
+## 7. AgentCAD and Panelizer handoff scope
+
+- AgentCAD source inspected: README, default build123d example, setup example, Python project manifest and licence.
+- AgentCAD version observed in its manifest: 0.8.5; Alpha classifier; Python 3.10–3.12; Apache-2.0.
+- AgentCAD run flow observed in its README: local pip install, init, run build123d script, preview and versioned STEP output.
+- Panelizer source inspected: persistence schema, panel type, material type and stock type; MIT.
+- Panelizer JSON export uses `format: "panelizer"`, `version: 1`, `panels`, `materials`, `stocks`, `unit`, `precision`, `kerf`, `margin` and `cutStyle`.
+- Panelizer positions are panel-centre coordinates; the exported panels lie flat with thickness along world Y. No sheet stock is invented.
+- AgentCAD panel geometry is a flat arrangement of rectangular solids. It is not a full assembled wardrobe / sofa / bed. No joint cuts, drilling, hardware, moving mechanism or load-bearing frame is created.
+- The AgentCAD script itself has not been run with the AgentCAD runtime in this environment; STEP generation is not yet verified.
