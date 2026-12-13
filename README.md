@@ -112,3 +112,9 @@ npm run test:e2e
 ```
 
 Playwright runs the acceptance suite in desktop Chromium and Pixel 7 mobile emulation. CI uploads screenshots and traces from the tests. This is not a physical-device test.
+
+## Measured-room placement and engineering review
+
+After choosing a concept, enter its X/Y origin inside the surveyed room, a 90-degree orientation and explicit wall clearance. The plan checks room boundary / ceiling, footprint overlap with recorded columns, obstructions and beams, plus a doorway approach zone when door data and a user-defined approach clearance are present. Unrecorded dimensions remain not evaluated. Placement and its review results are included in Project JSON.
+
+A multidisciplinary review panel then organises evidence across spatial planning, furniture design, fabrication, CAD/drawings, mechanisms, materials/procurement, safety/installation and quality/release. These are deterministic review roles, **not AI agents or professional sign-offs**. See [placement engine limits](docs/V7_GAP_REGISTER.md) and [review role definitions](docs/ENGINEERING_REVIEW.md).
