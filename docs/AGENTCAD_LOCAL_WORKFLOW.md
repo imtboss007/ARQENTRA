@@ -28,10 +28,10 @@ agentcad init --name arqentra-project
 Save the downloaded file arqentra-agentcad-panel-model.py into this project folder, then run:
 
 ~~~bash
-agentcad run arqentra-agentcad-panel-model.py --label concept-v1 --preview
+agentcad run arqentra-agentcad-panel-model.py --label concept-v1
 ~~~
 
-AgentCAD documents that this command executes the build123d script and writes a versioned STEP artifact. Inspect the preview, geometry metrics and generated STEP in the AgentCAD build directory.
+AgentCAD documents that this command executes the build123d script, writes a versioned STEP artifact and opens its local review workflow. Inspect the returned STEP path, geometry metrics, preview and generated STEP in the AgentCAD build directory.
 
 ## Important distinction
 
