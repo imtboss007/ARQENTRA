@@ -33,7 +33,7 @@ const dxf = downloads["arqentra-concept-panel-layout.dxf"];
 assert.ok(dxf, "DXF export missing");
 assert.match(dxf.content, /SECTION\n2\nENTITIES/);
 assert.match(dxf.content, /PANEL_OUTLINE/);
-assert.ok(dxf.content.includes("LINE\\n8\\nPANEL_OUTLINE"), "DXF should use actual group-code line breaks");
+assert.ok(dxf.content.includes("LINE\n8\nPANEL_OUTLINE"), "DXF should use actual group-code line breaks");
 
 actions.downloadAgentCad();
 const py = downloads["arqentra-agentcad-panel-model.py"];
