@@ -70,3 +70,13 @@ No paid APIs or cloud keys are used by these handoffs. Local CAD installation an
 5. Add independent collision, stability, load, tipping and assembly-access checks.
 6. Build an optional local-only AI agent layer using verified, permissively licensed agent/model components; no hosted provider dependency.
 7. Validate AgentCAD and Panelizer handoffs in their actual applications on Windows and Linux before marking the toolchain production-ready.
+
+
+## Visual inspection modes
+
+The selected concept has three review modes:
+- Concept illustration.
+- Envelope blueprint with front and side dimensions.
+- Separated panel-envelope overview from the current preliminary schedule.
+
+These are design-review aids, not a CAD assembly, production drawing, nesting solution or CAM toolpath. See docs/CREATIVE_VISUAL_ENGINEERING.md.
