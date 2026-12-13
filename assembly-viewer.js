@@ -75,7 +75,8 @@
     ];
     records.forEach(function (record) {
       const c=record.component, pts=record.points, active=c.id===selectedId;
-      const label=esc(c.name)+(c.instanceNumber>1?" · "+c.instanceNumber:"");
+      const rawLabel=String(c.name||"Component")+(c.instanceNumber>1?" · "+c.instanceNumber:"");
+      const label=esc(rawLabel);
       const cls=active?"assembly-part selected":"assembly-part";
       const center=screen(project({
         x:finite(c.positionMM && c.positionMM.x,0)+finite(c.sizeMM.x,1)/2,
@@ -87,7 +88,7 @@
       svg.push('<polygon points="'+pointList([0,3,7,4],pts)+'" class="assembly-face assembly-face-side"/>');
       svg.push('<polygon points="'+pointList([1,2,6,5],pts)+'" class="assembly-face assembly-face-front"/>');
       svg.push('<polygon points="'+pointList([4,5,6,7],pts)+'" class="assembly-face assembly-face-top"/>');
-      svg.push('<text x="'+center.x.toFixed(1)+'" y="'+center.y.toFixed(1)+'" class="assembly-part-label" text-anchor="middle">'+esc(label.length>34?label.slice(0,31)+"…":label)+'</text>');
+      svg.push('<text x="'+center.x.toFixed(1)+'" y="'+center.y.toFixed(1)+'" class="assembly-part-label" text-anchor="middle">'+esc(rawLabel.length>34?rawLabel.slice(0,31)+"…":rawLabel)+'</text>');
       svg.push('</g>');
     });
     svg.push('<g class="assembly-axis"><path d="M54 474l72 0m-72 0l-22 -18m22 18l0 -54"/>');
