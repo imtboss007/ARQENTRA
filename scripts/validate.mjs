@@ -32,7 +32,7 @@ for (const token of ["ARQENTRA_ROOM_MODEL", "ARQENTRA_ROOM_GEOMETRY", "ARQENTRA_
 for (const name of ["design-tokens.css","app.css","experience-lab.css"]) {
   assert.ok(html.includes('href="./' + name + '"'), "index.html must load " + name);
 }
-for (const name of ["room-model.js","placement-model.js","room-geometry-ui.js","design-visuals.js","assembly-model.js","assembly-viewer.js","experience-lab.js"]) {
+for (const name of ["room-model.js","placement-model.js","engineering-review.js","room-geometry-ui.js","design-visuals.js","assembly-model.js","assembly-viewer.js","experience-lab.js"]) {
   assert.ok(html.includes('src="./' + name + '"'), "index.html must load " + name);
 }
 console.log("ARQENTRA static checks passed.");
