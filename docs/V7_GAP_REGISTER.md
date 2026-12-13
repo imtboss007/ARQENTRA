@@ -16,14 +16,14 @@ ARQENTRA is an evolving local-first interior / furniture design and fabrication-
 | CAD / manufacturing handoff | OpenPlan3D room-shell JSON, Panelizer v1 panel data, DXF panel outlines, local AgentCAD build123d script | Integrated parametric CAD assembly; STEP export of the actual assembled component transforms; machining features, nesting proof, CAM/postprocessors, inspection plans, process-capability calculations |
 | Multidisciplinary roles / agents | Roles and review gates identified in the V7 trace | No multi-agent runtime, no discipline-specific agents, no orchestration, tool permissions, evidence ledger or human approval queue |
 | Source intelligence | Initial shortlist of seven with README/licence review; 39 supplemental GitHub metadata lookups; duplicate/identity notes | Full identity, repository, documentation, dependency, licence, security, execution and compatibility review of remaining candidate labels; no source should be called integrated merely because its metadata was found |
-| Design system | Existing warm natural-material identity, responsive layout rules, local CSS/SVG visual components, limited technical-blue drawing mode | Formal token/semantic layer, component/interaction catalog, theming, contrast audit, full typography / spacing / elevation / state matrix, visual regression baselines |
+| Design system | Warm natural-material identity; root colour, surface, line, radius and shadow custom properties extracted into design-tokens.css; app and lab styling separated | Full semantic token coverage, type/spacing/elevation/state matrix, theming and formal contrast audit remain open |
 | Motion / VFX | Blueprint drawing reveal; optional particle, gravity, jelly, road, finish, photo-tunnel, spiral and letter previews; reduced-motion CSS/JS paths | Cross-device motion review, measured frame-time/GPU/memory budgets, suspend/resume acceptance, full keyboard/screen-reader motion audit |
 | Creative Experience Studio | Ten opt-in previews in `experience-lab.js`; no change to core navigation/data workflow | Production-grade scene quality, capture/export tools, authoring controls, screenshot acceptance and device performance tuning |
 | AI-native UX | Deterministic rule engine and existing export handoffs are clearly identified as non-AI | Local/remote model selection, actual agent reasoning, evidence-linked recommendations, approval/review surfaces, undo/rollback, tool permissions and agent observability |
-| Responsive / touch | CSS breakpoints, responsive controls, pointer and keyboard paths for the new gallery | Automated Playwright desktop/tablet/mobile suite, real device matrix, touch-drag verification and screenshot comparison |
+| Responsive / touch | CSS breakpoints, responsive controls, pointer and keyboard paths; Playwright desktop Chromium and Pixel 7 mobile-emulation acceptance suite | Physical device matrix, tablet-specific review, screen-reader tests, and screenshot baseline comparison remain open |
 | Accessibility / security / performance | Semantic buttons, aria-pressed, some live regions, local photo preview, reduced-motion handling, escaped SVG labels | WCAG 2.2 audit, contrast/focus audit, screen-reader tests, CSP review, dependency/SBOM audit, XSS/storage threat review, bundle/frame-time/memory profiling |
 | Data and analytics | INR planning estimate labels and basic area / budget measures | Sourced price catalogue, provenance and freshness, scenario models, lifecycle/material comparison, charts only where they improve decisions |
-| Architecture / operations | New geometry and visual modules are separate files; no paid API or cloud backend | Core app still has a large inline controller and deterministic concept library; no typed domain contract, backend, auth, cloud sync, backup/versioning, migration system or telemetry |
+| Architecture / operations | HTML entry, design tokens, application CSS/controller, room geometry, visual review, schematic assembly and Experience Studio split into separate files; no paid API or cloud backend | Concept library remains deterministic and inside the main controller; no typed domain contract, backend, auth, cloud sync, backup/versioning, migration system or telemetry |
 | Governance / traceability | V7 section-level status document and this gap register | Requirement IDs connected to tests, decision log, design reviews, release gates and sign-off evidence across every workstream |
 
 ## Ten supplied visual experiences
@@ -54,7 +54,7 @@ The current source register contains 160 source-name mentions and 129 normalised
 1. **Core furniture schema:** replace heuristic-only `makeParts` data with furniture-family definitions, typed components, nominal/verified dimensions, explicit unknowns, coordinate frames and hardware/joint interface records.
 2. **Spatial fit engine:** introduce furniture-in-room placement, clearances and deterministic collision / opening / obstruction checks; display warning/fail states without guessing unknown data.
 3. **Source audit and adoption decisions:** inspect licences, package/dependency trees, installability, security posture and actual workflow fit for priority UI, 3D, motion, CAD and agent candidates. Add only those that solve a real need.
-4. **Visual system and acceptance:** formalise design tokens and component states; add browser screenshots and accessibility checks for desktop/tablet/mobile.
+4. **Visual system and acceptance:** formalise remaining semantic tokens and component states; expand screenshot baselines and accessibility checks for desktop/tablet/mobile.
 5. **Agent architecture:** only after typed tools and validation rules exist, define separate domain roles, tool permissions, evidence requirements, approvals and rollback.
 6. **CAD fidelity:** pass a validated furniture-family assembly schema to a real geometry kernel and verify STEP imports and dimensions in downstream CAD.
 
@@ -66,3 +66,7 @@ The current source register contains 160 source-name mentions and 129 normalised
 - A deterministic estimate is not a quotation.
 - A passed bounding-volume check is not a structural approval.
 - No user data is sent to an AI service by the current local-first workflow.
+
+## Application architecture update
+
+The main page is no longer a single 85 KB HTML file. The entry point is approximately 20 KB and loads separate design-tokens.css, app.css, app.js, room geometry, visual review, assembly and Experience Studio modules. Android staging copies and verifies the split application assets. This is a first modularisation step; the furniture catalogue and main controller still need domain-level extraction.
