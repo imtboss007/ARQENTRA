@@ -29,11 +29,13 @@
 | Workshop sequence | Implemented | Generic planning sequence |
 | Project JSON | Implemented | Browser download |
 | Cut-list CSV | Implemented | Browser download |
-| DXF | Implemented with limitations | Schematic top-view footprint only |
+| DXF | Implemented with limitations | Schematic furniture footprint only |
+| OpenPlan3D room-shell JSON | Implemented from documented schema | Four-wall room shell, floor and room metadata; openings and columns are not invented |
+| Room priority and site constraints | Implemented | Priority influences concept ranking; notes travel into project JSON and build brief |
 | Print / PDF | Implemented | Browser print dialog |
 | Local persistence | Implemented with limitations | Brief stored in localStorage; photo is not persisted |
 | AI agent / LLM | Not implemented | No model or agent dependency |
-| 2D measured room plan | Not implemented | No doors/windows/obstacles model yet |
+| Room plan / measured openings | Partially implemented | Internal room width/depth/height are exported as a rectangular shell; exact doors, windows and columns still need measured positions |
 | Parametric CAD / STEP | Not implemented | No CAD geometry kernel connected |
 | CNC toolpaths | Not implemented | DXF outline is not CAM |
 | Auth / cloud sync / database | Not implemented | Intentionally no backend in MVP |
@@ -42,7 +44,7 @@
 
 The supplied V7 register contains heterogeneous entries (repositories, products, commercial services, skill collections and named tools) and duplicate entries. They must be counted by verified identity and type, not treated as one flat repository list.
 
-For this commit, external projects are **not integrated**. Earlier candidate research identified these for deeper inspection:
+No external application source code is embedded. A format-level OpenPlan3D handoff is implemented from its published web-project JSON guide; that is interoperability, not an embedded editor. Other candidate integrations remain under evaluation:
 
 - LangGraph — potential stateful workflow orchestration.
 - LiteReality-Agent — potential scanned-room reconstruction; input hardware and licence details require review.
@@ -57,7 +59,8 @@ These are candidates, not verified dependencies of this application. Reuse requi
 
 - INR totals are planning estimates generated from the local concept catalogue and a room-area scaling factor; no vendor quotation or live price feed is used.
 - Schedule dimensions are preliminary concept dimensions. The prototype applies generic nominal thickness labels and does not calculate joinery allowances, grain direction, edge banding allowances, hardware clearances, deflection, load capacity, tipping, fixing substrate, weld sizing or tolerances.
-- The DXF export encodes a rectangular footprint outline and a label. It is not a fabrication profile set, complete drawing, postprocessed CAM output or machine-ready program.
+- The DXF export encodes a rectangular furniture footprint outline and a label. It is not a fabrication profile set, complete drawing, postprocessed CAM output or machine-ready program.
+- The OpenPlan3D export encodes a four-wall room shell in centimetres, with a 120 mm assumed wall thickness and no doors/windows/columns. Import it into OpenPlan3D and add surveyed openings and obstacles before placing furniture.
 - A fabricator / engineer must verify final design, mechanism, material, load, anchoring, clearances and safety before manufacturing.
 
 ## 5. Validation status
@@ -69,9 +72,9 @@ These are candidates, not verified dependencies of this application. Reuse requi
 
 ## 6. Priority next steps
 
-1. Fetch the committed file from GitHub and run a static JavaScript parse check.
-2. Enable / verify GitHub Pages and test the live app in desktop and mobile browsers.
-3. Add door/window/column measurement and floor-plan coordinates.
+1. Import a generated OpenPlan3D file into the actual OpenPlan3D editor and verify room detection, dimensions and room metadata.
+2. Enable GitHub Pages and test the live app in desktop and mobile browsers.
+3. Add structured door/window/column measurements and constraint-aware furniture placement.
 4. Create a proper parametric furniture schema and deterministic geometry validation.
 5. Compare verified open-source CAD and cabinet engines; select one, not several overlapping engines.
 6. Add real cost tables with editable local supplier rates, source and update date.
