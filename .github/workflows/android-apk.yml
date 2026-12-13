@@ -1,6 +1,9 @@
 name: Build ARQENTRA Android APK
 
 on:
+  pull_request:
+    branches:
+      - feat/agentcad-parametric-panel-export
   push:
     branches:
       - feat/arqentra-android-capacitor-apk
