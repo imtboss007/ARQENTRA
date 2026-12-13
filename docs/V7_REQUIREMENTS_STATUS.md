@@ -15,7 +15,7 @@
 | 7 Design language | A coherent interior-design identity, not 25 superficial themes. | Warm contemporary / natural material direction implemented. |
 | 8 Motion graphics / VFX | Only use effects that help inspect a room or understand furniture. | No heavy VFX; further work not started. |
 | 9 Data visualisation | Use only if spatial / cost / material data benefits from it. | Not needed in this MVP. |
-| 10 AI-native interfaces | Agent activity and approval UI only after real agents exist. | Not implemented; no fake AI or agent status. |
+| 10 AI-native interfaces | Agent activity and approval UI only after real agents exist. | No AI agent is claimed as integrated. AgentCAD is connected through a local CAD-script handoff; local AI orchestration remains unimplemented. |
 | 11 Modular architecture | Keep the first app small; add geometry/CAD modules when justified. | One-file static app, no runtime dependencies. Deliberately not abstracted yet. |
 | 12 Creative experience lab | A product workflow is more useful than a generic effects showcase. | Not applicable to the current end-user MVP. |
 | 13 Responsive engineering | Desktop/tablet/mobile layout and touch controls. | Responsive breakpoints and semantic form controls added; devices not physically tested. |
@@ -48,3 +48,12 @@
 ## Release gate still required
 
 A human browser check on desktop and mobile, an automated browser test, validation of downloaded JSON/CSV/DXF files, and engineering review of real furniture geometry are still required. Until those have passed, the app remains an MVP / concept-planning tool, not manufacturing-release software.
+
+
+## Additional handoff implementation record
+
+- Panelizer source schema inspected: `src/lib/persistence.ts`, `src/types/panel.ts`, `src/lib/materials.ts`, and `src/lib/stock.ts`.
+- AgentCAD usage inspected: README, `docs/setup/example.md`, and `examples/cloud/bracket.py`.
+- ARQENTRA exports a Panelizer v1 design file and a local AgentCAD build123d script.
+- Export-function tests use a deterministic mock project to inspect CSV BOM, DXF group codes and layers, AgentCAD script structure and embedded JSON, and Panelizer panel schema.
+- These tests validate handoff structure, not the actual Panelizer application import or AgentCAD STEP execution.

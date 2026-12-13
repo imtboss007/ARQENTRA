@@ -1,52 +1,72 @@
 # ARQENTRA — Space to Make
 
-ARQENTRA is an interior-design and furniture-invention workspace. The first MVP takes a room brief and budget, suggests transformable furniture concepts, and produces a concept-level workshop planning pack.
+ARQENTRA is an interior-design and furniture-invention workspace. Show the space, set the budget, discover transformable furniture concepts, then hand measured panel envelopes to open-source downstream design and CAD tools.
 
-## Run it
+## Run the web app
 
-This first release is dependency-free:
+The browser MVP is dependency-free:
 
 - Open `index.html` in a modern browser, or
-- Publish the repository with GitHub Pages (Settings → Pages → deploy from the `main` branch / root).
+- Enable GitHub Pages for the repository.
 
-No Node toolchain, paid API, account, or server is required for this prototype.
+No paid API, account, hosted AI service, Node runtime or backend is required for the browser application.
 
-## What works in v0.1.0
+## Current workflow
 
-- Room type, dimensions, project name, budget, design direction and workshop capabilities.
-- Local-only JPG / PNG / WebP photo preview. The photo is not uploaded.
-- Rule-based concept discovery with estimated budget fit.
-- Transformable furniture concepts for living rooms, bedrooms, dining rooms, kitchens, studios and home offices.
-- Select a concept and edit its overall width, depth and height.
-- Concept-level part schedule, hardware list and workshop sequence.
-- Export project brief as JSON, part schedule as CSV, a schematic furniture footprint as DXF, an OpenPlan3D-compatible room-shell JSON file, or print the brief to PDF from the browser.
-- Local browser persistence for the room brief.
+1. Enter room type, internal dimensions, budget, design direction and workshop capabilities.
+2. Preview a room photo locally; it is not uploaded.
+3. Select the primary objective (storage, work, dining, guests or open floor).
+4. Add site notes for doors, windows, columns, outlets, plumbing and existing furniture.
+5. Generate room-specific transformable-furniture concepts.
+6. Edit the selected furniture envelope and default thickness for unspecified board parts.
+7. Review the preliminary part / hardware / workshop schedule.
+8. Export the planning brief and continue in downstream tools.
 
-## Important engineering boundary
+## Open-source handoffs
 
-This is a working **concept-planning MVP**, not an AI-generated CAD system. Its concept ranking is deterministic rule-based logic; it does not call an AI model or remote agent. Price figures are rough planning estimates and are not supplier quotations. The DXF is a simple footprint outline, not a manufacturing drawing or CAM toolpath. Part schedules are preliminary and require dimensional, joint, clearance, material and structural engineering review before manufacture.
+- **Panelizer project JSON:** exports panel parts into Panelizer's documented `format: panelizer`, version 1 design structure. Panelizer can continue the 3D panel design and cut-list nesting. The export does not invent available sheet stock; configure your actual material, sheet size, quantity, kerf and margin in Panelizer.
+- **AgentCAD Python model:** exports a self-contained build123d script. Run it locally with AgentCAD to create a versioned STEP model and preview. See [AgentCAD local workflow](docs/AGENTCAD_LOCAL_WORKFLOW.md).
+- **DXF panel layout:** exports 2D rectangular panel outlines with labels and nominal thicknesses.
+- **OpenPlan3D room shell:** exports the documented room-shell JSON structure with four boundary walls. Add surveyed doors, windows and columns in the planner.
+- **Project JSON, CSV and print/PDF:** preserve the brief and preliminary part schedule.
 
-The first release deliberately avoids paid APIs and external runtime dependencies. Specialist open-source projects are being audited for compatibility and licence fit before reuse; none should be assumed integrated until there is evidence in the code and tests.
+## Engineering boundaries
 
-## Product direction
+This is a concept-planning and panel-envelope MVP, not an autonomous engineering release system.
 
-Show the real space → set the budget → discover spatial and transformable-furniture options → select and adjust a concept → prepare a workshop planning package → validate before fabrication.
+- Concept discovery and budget ranking are deterministic local rules, not an AI model.
+- The AgentCAD export creates separate rectangular panel solids arranged flat. It is not an assembled furniture model.
+- The Panelizer export represents panel envelopes. It does not add joints, holes, hardware, mechanisms or structural constraints.
+- The DXF has no holes, kerf compensation, edge-banding, grain optimisation, toolpaths or machine postprocessor.
+- Frame members / mechanisms without defensible panel thickness are excluded from panel geometry and called out for separate engineering.
+- Nominal board thickness is an explicit assumption. Confirm material grades, thickness, sheet stock, grain, joints, tolerances and hardware.
+- Prices are indicative local planning estimates, not supplier quotations.
+- Validate clearances, stability, tipping, anchoring, loads, deflection, moving-part travel, pinch points and assembly access before fabrication.
+
+## Technology and cost policy
+
+The browser app has no third-party runtime dependencies. The selected downstream tools are free / open-source candidates:
+
+- [Panelizer (MIT)](https://github.com/pelletier197/Panelizer) — panel modelling and nesting handoff.
+- [AgentCAD (Apache-2.0)](https://github.com/jdilla1277/agentcad) — local build123d execution, STEP export and geometry inspection.
+- [build123d](https://github.com/gumyr/build123d) — parametric Python CAD library used by AgentCAD's documented default runtime.
+
+No paid APIs or cloud keys are used by these handoffs. Local CAD installation and compute are still required.
 
 ## Repository
 
 - Default branch: `main`
 - Entry point: `index.html`
-- Build system: none (static browser application)
-- External runtime dependencies: none
-- Storage: browser localStorage for the brief; uploaded image preview remains in memory only
+- Browser runtime dependencies: none
+- Validation: `node scripts/validate.mjs`, `node scripts/test-exports.mjs`, Python syntax check for the AgentCAD example.
+- Evidence and limitations: [implementation status](docs/IMPLEMENTATION_STATUS.md), [source register](docs/SOURCE_REGISTER.md).
 
 ## Next engineering milestones
 
 1. Add measured room geometry: doors, windows, columns, outlets and obstruction mapping with confidence levels.
-2. Replace preliminary schedules with parametric, constraint-checked geometry.
-3. Integrate a verified local CAD toolchain for STEP / detailed DXF exports.
-4. Add material and hardware rate tables that users can edit and date-stamp.
-5. Add an agent workflow only after model, agent and CAD repository licences and runtime requirements are verified.
-6. Add automated browser, accessibility, responsive and export validation.
-
-The room-shell export follows the documented web-project JSON structure of [OpenPlan3D](https://github.com/laanlabs/openPlan3D); it contains a rectangular room boundary only. Add measured doors, windows and columns in the planner before using it for layout.\n\nSee [the current implementation and verification report](docs/IMPLEMENTATION_STATUS.md).
+2. Replace generic part heuristics with furniture-family-specific parametric assemblies and joint definitions.
+3. Integrate verified hardware / mechanism dimensions and movement envelopes.
+4. Add actual stock/material rates and local vendor quotations with date and source.
+5. Add independent collision, stability, load, tipping and assembly-access checks.
+6. Build an optional local-only AI agent layer using verified, permissively licensed agent/model components; no hosted provider dependency.
+7. Validate AgentCAD and Panelizer handoffs in their actual applications on Windows and Linux before marking the toolchain production-ready.
