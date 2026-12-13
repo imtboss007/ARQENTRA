@@ -105,3 +105,14 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - Geometry checks report passed, failed, warning or not evaluated. Missing dimensions remain null and are not guessed.
 - Project JSON includes the complete roomModel record. The existing OpenPlan3D shell-only handoff is unchanged because its opening/column mapping has not been re-verified.
 - Automated coverage is added in scripts/test-room-model.mjs; check workflow results on the commit containing this milestone.
+
+
+## 7. Visual engineering milestone — blueprint and panel-envelope views
+
+- Added three furniture inspection modes: existing concept illustration, envelope blueprint and separated panel-envelope overview.
+- Blueprint projections use live editable furniture width, depth and height. They are concept-level projections, not production drawings.
+- Panel spread visualises the preliminary part schedule. Frame / mechanism items without classified thickness remain explicitly listed as not modelled.
+- Added responsive view-mode controls, keyboard focus treatment, reduced-motion handling and SVG label escaping.
+- No third-party animation, rendering or UI dependency was added.
+- Android asset staging now includes design-visuals.js and CI verifies the staged module.
+- SVG output is unit-tested for dimensions, unresolved components, invalid envelopes and label escaping. Screenshot-based desktop/tablet/Android visual regression remains outstanding.
