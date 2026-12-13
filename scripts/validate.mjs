@@ -15,14 +15,14 @@ const coreModules = ["../room-model.js", "../room-geometry-ui.js", "../design-vi
   const source = readFileSync(new URL(path, import.meta.url), "utf8");
   new Function(source);
   return source;
-}).join("\\n");
+}).join("\n");
 const styleSources = ["../design-tokens.css", "../app.css", "../experience-lab.css"].map((path) =>
   readFileSync(new URL(path, import.meta.url), "utf8")
-).join("\\n");
-assert.match(styleSources, /:root\\s*\\{/);
+).join("\n");
+assert.match(styleSources, /:root\s*\{/);
 assert.match(styleSources, /prefers-reduced-motion/);
 
-const applicationSources = [html, appSource, coreModules, styleSources].join("\\n");
+const applicationSources = [html, appSource, coreModules, styleSources].join("\n");
 for (const token of ["localStorage", "URL.createObjectURL", "application/dxf", "text/csv", "prefers-reduced-motion","priorityWords","activeFloorId","rooms","walls","from build123d import Align, Box, Compound, Pos","show_object(Compound(children=solids))","format:\"panelizer\"","downloadPanelizer"]) {
   assert.ok(applicationSources.includes(token), "Missing expected implementation marker: " + token);
 }
