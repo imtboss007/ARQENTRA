@@ -107,7 +107,7 @@
     if(windows.length)add("window-access","Window access","not_evaluated","Window access, sill and furniture interaction need a separately specified access rule; no clearance was assumed.");
     const count={passed:0,failed:0,warning:0,not_evaluated:0};
     checks.forEach(c=>count[c.status]++);
-    const status=count.failed?"failed":count.warning?"warning":count.not_evaluated?"not_evaluated":"passed";
+    const status=count.failed?"failed":count.not_evaluated?"not_evaluated":count.warning?"warning":"passed";
     return {status:status,counts:count,checks:checks,footprintMM:{width:footprintW,depth:footprintD},placement:input};
   }
   function planSvg(roomModel,design,placement){
