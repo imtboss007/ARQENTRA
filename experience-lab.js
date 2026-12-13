@@ -40,7 +40,7 @@
     const heading=$("#experienceTitle");
     const description=$("#experienceDescription");
     const buttons=Array.from(rootElement.querySelectorAll("[data-experience]"));
-    const reduced=typeof matchMedia==="function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function prefersReducedMotion(){return typeof matchMedia==="function" && matchMedia("(prefers-reduced-motion: reduce)").matches;}
     let activeId="";
     let frameId=0;
     let canvas=null;
@@ -81,7 +81,7 @@
       let seed=712367;
       function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
       ctx.fillStyle="#69745b";
-      const pulse=reduced?0:Math.sin(time/800)*1.8;
+      const pulse=prefersReducedMotion()?0:Math.sin(time/800)*1.8;
       for(let i=0;i<count;i++){
         const box=boxes[Math.floor(random()*boxes.length)];
         const x=(box[0]+random()*box[2])*w;
@@ -149,7 +149,7 @@
       }else if(id==="photo"){
         const status=$("#photoTunnelStatus");if(status)status.textContent="No room photo loaded. Showing a neutral tunnel; add a photo in the room panel.";
       }
-      if(reduced)return;
+      if(prefersReducedMotion())return;
       function loop(time){
         if(!canvas || activeId!==id || document.hidden)return;
         if(time-lastFrame>=40){paint(time);lastFrame=time}
@@ -168,13 +168,13 @@
       } else if(id==="jelly"){
         rootElement.querySelectorAll(".jelly-card").forEach(function(card){card.addEventListener("click",function(){card.classList.toggle("jelly-active")})});
       } else if(id==="road"){
-        const button=$("#roadToggle");button.addEventListener("click",function(){driveActive=!driveActive;button.textContent=driveActive?"Pause journey":"Resume journey";if(reduced)return;if(!driveActive){if(frameId)cancelAnimationFrame(frameId);frameId=0}else initCanvas("road")});
+        const button=$("#roadToggle");button.addEventListener("click",function(){driveActive=!driveActive;button.textContent=driveActive?"Pause journey":"Resume journey";if(prefersReducedMotion())return;if(!driveActive){if(frameId)cancelAnimationFrame(frameId);frameId=0}else initCanvas("road")});
         driveActive=true;
       } else if(id==="flavor"){
         const select=$("#finishSelector"),object=$("#finishSpinObject"),label=$("#finishLabel");
         const names={oak:"Natural oak · matte clear coat · illustrative only",walnut:"Smoked walnut · low-sheen oil · illustrative only",graphite:"Graphite laminate · fine texture · illustrative only",clay:"Warm clay laminate · soft matte · illustrative only",steel:"Brushed metal · directional grain · illustrative only"};
         select.addEventListener("change",function(){object.dataset.finish=select.value;label.textContent=names[select.value]});
-        object.addEventListener("pointermove",function(event){if(reduced)return;const rect=object.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;object.style.setProperty("--ry",(x-.5)*36+"deg");object.style.setProperty("--rx",(.5-y)*20+"deg")});
+        object.addEventListener("pointermove",function(event){if(prefersReducedMotion())return;const rect=object.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;object.style.setProperty("--ry",(x-.5)*36+"deg");object.style.setProperty("--rx",(.5-y)*20+"deg")});
         object.addEventListener("pointerleave",function(){object.style.setProperty("--ry","-18deg");object.style.setProperty("--rx","-8deg")});
       } else if(id==="spiral"){
         const gallery=$("#spiralGallery"),toggle=$("#spiralToggle");let down=null;
@@ -198,7 +198,7 @@
       if(!item)return;
       stopAnimation();activeId=id;
       heading.textContent=item.title+" / "+item.category;
-      description.textContent=item.description+(reduced?" Motion-reduction preference detected; previews use a static or low-motion state.":"");
+      description.textContent=item.description+(prefersReducedMotion()?" Motion-reduction preference detected; previews use a static or low-motion state.":"");
       buttons.forEach(function(button){const active=button.dataset.experience===id;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
       preview.innerHTML=trustedMarkup(id);
       if(id==="exploded"){
@@ -211,7 +211,7 @@
     buttons.forEach(function(button){button.addEventListener("click",function(){select(button.dataset.experience)})});
     const first=EXPERIENCES[0];
     if(first){heading.textContent="Choose an experience";description.textContent="Ten optional visual techniques, kept separate from the primary room-planning flow.";preview.innerHTML='<div class="experience-placeholder">Select any visual experience. Heavy previews start only after selection.</div>'}
-    const visibilityHandler=function(){if(document.hidden&&frameId){cancelAnimationFrame(frameId);frameId=0}else if(!document.hidden&&activeId&&(activeId==="particles"||activeId==="road"||activeId==="photo")&&!reduced&&!frameId)initCanvas(activeId)};
+    const visibilityHandler=function(){if(document.hidden&&frameId){cancelAnimationFrame(frameId);frameId=0}else if(!document.hidden&&activeId&&(activeId==="particles"||activeId==="road"||activeId==="photo")&&!prefersReducedMotion()&&!frameId)initCanvas(activeId)};
     document.addEventListener("visibilitychange",visibilityHandler);
     return Object.freeze({
       select:select,
