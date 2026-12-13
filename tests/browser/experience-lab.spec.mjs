@@ -17,7 +17,7 @@ test.beforeEach(async({page})=>{
   await page.goto("/");
 });
 
-test("all ten visual experiences can be selected without changing the primary app",async({page})=>{
+test("all ten visual experiences can be selected without changing the primary app",async({page},testInfo)=>{
   await expect(page.getByRole("heading",{name:"Ten ways to experience an idea."})).toBeVisible();
   for(const [id,title] of experiences){
     await page.locator('[data-experience="'+id+'"]').click();
@@ -27,6 +27,7 @@ test("all ten visual experiences can be selected without changing the primary ap
   }
   await expect(page.locator("#roomW")).toHaveValue("4200");
   await expect(page.locator("#studio")).toBeVisible();
+  await page.screenshot({path:testInfo.outputPath("experience-lab.png"),fullPage:true});
 });
 
 test("particle canvas adapts its point budget to desktop and mobile viewport",async({page})=>{
