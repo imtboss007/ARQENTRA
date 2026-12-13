@@ -103,6 +103,10 @@
         <label>Depth (mm)<input id="designD" type="number" min="100" max="2500" step="10"></label>
         <label>Height (mm)<input id="designH" type="number" min="100" max="3000" step="10"></label><label>Default board thickness<select id="panelThickness"><option value="18">18 mm</option><option value="19">19 mm</option><option value="25">25 mm</option></select></label>
       </div><div class="hint">Changing the envelope refreshes the concept-level part schedule. Final joinery allowances, hardware clearances and structural sizing still require workshop validation.</div></div>
+      <div class="subsection engineering-review" id="engineeringReview">
+        <div class="engineering-review-head"><div><h3>Multidisciplinary engineering review</h3><p>Eight deterministic review roles surface evidence, unknowns and next actions. These are not AI agents, professional certifications or manufacturing sign-offs.</p></div><span id="engineeringReviewOverall" class="review-status">Not evaluated</span></div>
+        <div class="engineering-review-grid" id="engineeringReviewGrid"></div>
+      </div>
       <div class="subsection assembly-lab">
         <div class="assembly-heading-row"><div><h3>Editable component assembly · schematic</h3><p>Move each panel envelope in XYZ, rotate it, hide it, or drag it in the viewer. The first layout is deliberately separated; it is not an inferred furniture assembly.</p></div><button type="button" class="secondary" id="resetAssembly">Reset draft layout</button></div>
         <div class="assembly-grid">
