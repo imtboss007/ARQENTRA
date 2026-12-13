@@ -179,8 +179,8 @@
     });
     let overall = "passed";
     if (counts.failed > 0) overall = "failed";
-    else if (counts.warning > 0) overall = "warning";
     else if (counts.not_evaluated > 0) overall = "not_evaluated";
+    else if (counts.warning > 0) overall = "warning";
 
     return {
       schemaVersion: 1,
