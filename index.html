@@ -129,7 +129,20 @@
       </div>
       <div class="subsection"><h3>Concept-level part and cutting schedule</h3><div class="table-wrap"><table><thead><tr><th>Part</th><th>Qty</th><th>Panel size (W × H × T mm)</th><th>Material</th><th>Operation</th></tr></thead><tbody id="partsBody"></tbody></table></div></div>
       <div class="subsection"><h3>Hardware and materials</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty / allowance</th><th>Notes</th></tr></thead><tbody id="hardwareBody"></tbody></table></div></div>
-      <div class="subsection"><h3>Suggested workshop sequence</h3><ol id="stepsList" style="font-size:10px;color:var(--muted);padding-left:18px;line-height:1.8"></ol></div>
+            <div class="subsection placement-lab">
+        <div class="placement-heading"><div><h3>Place furniture in the measured room</h3><p>Enter the furniture footprint origin from the south-west internal room corner. Rotate in 90° increments. A wall clearance and (when doors exist) doorway approach clearance must be entered explicitly before those checks can pass.</p></div></div>
+        <div class="placement-controls">
+          <label>X position · mm<input id="placementX" type="number" step="10" placeholder="Enter X" aria-label="Furniture X position in millimetres"></label>
+          <label>Y position · mm<input id="placementY" type="number" step="10" placeholder="Enter Y" aria-label="Furniture Y position in millimetres"></label>
+          <label>Orientation<select id="placementRotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+          <label>Wall / skirting clearance · mm<input id="placementWallClearance" type="number" min="0" step="10" placeholder="Required input"></label>
+          <label>Door approach clearance · mm<input id="placementDoorwayClearance" type="number" min="0" step="10" placeholder="Required when doors are entered"></label>
+        </div>
+        <div class="placement-plan-wrap" id="furniturePlacementPlan" aria-label="Furniture placement plan"></div>
+        <div class="placement-status" id="furniturePlacementStatus" role="status" aria-live="polite"></div>
+        <ul class="placement-checks" id="furniturePlacementChecks"></ul>
+      </div>
+<div class="subsection"><h3>Suggested workshop sequence</h3><ol id="stepsList" style="font-size:10px;color:var(--muted);padding-left:18px;line-height:1.8"></ol></div>
       <div class="build-warning"><b>Engineering status: concept planning only.</b> Cost figures are indicative planning estimates, not supplier quotations. This prototype does not validate wall conditions, loads, tipping, hinges, slides, welds, electrical safety, joinery allowances or CNC toolpaths. A qualified fabricator / engineer must verify the final design before manufacture.</div>
     </section>
   </section>
