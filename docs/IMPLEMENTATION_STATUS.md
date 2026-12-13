@@ -63,9 +63,9 @@ These are candidates, not verified dependencies of this application. Reuse requi
 ## 5. Validation status
 
 - GitHub file creation returned commit SHA: `3fb6a63840ba3934be5b2163c7a00bfd86e05e49`.
-- No browser runtime, mobile device, visual regression or manufacturing test has yet been executed in this environment.
-- Therefore no UI or export behaviour is marked as independently test-passed yet.
-- A repository file read and static JavaScript syntax check are the next verification steps.
+- GitHub Actions run [#1](https://github.com/imtboss007/ARQENTRA/actions/runs/49099648148) for head commit `8b3a9aae058d11c8998a7f24ad0423d1a3e3075d` completed with **success**. The `static-checks` job passed checkout, Node setup and `node scripts/validate.mjs`.
+- The Node validation parses the inline JavaScript without executing browser code and checks required UI elements and implementation markers.
+- No interactive browser runtime, mobile device, visual regression, downloaded-file integrity or manufacturing test has yet been executed. Therefore UI / export behaviour is not marked as browser- or engineering-verified.
 
 ## 6. Priority next steps
 
