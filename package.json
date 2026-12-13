@@ -7,7 +7,7 @@
     "prepare:web": "node scripts/prepare-android-web.mjs",
     "android:sync": "npm run prepare:web && cap sync android",
     "test:e2e": "playwright test",
-    "test:unit": "node scripts/validate.mjs && node scripts/test-exports.mjs && node scripts/test-room-model.mjs && node scripts/test-placement-model.mjs && node scripts/test-design-visuals.mjs && node scripts/test-assembly.mjs && node scripts/test-experience-lab.mjs"
+    "test:unit": "node scripts/validate.mjs && node scripts/test-exports.mjs && node scripts/test-room-model.mjs && node scripts/test-placement-model.mjs && node scripts/test-design-visuals.mjs && node scripts/test-assembly.mjs && node scripts/test-experience-lab.mjs && node scripts/test-engineering-review.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
