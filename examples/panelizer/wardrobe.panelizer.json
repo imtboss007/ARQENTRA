@@ -1,0 +1,65 @@
+{
+  "format": "panelizer",
+  "version": 1,
+  "name": "ARQENTRA example — wardrobe panel layout",
+  "panels": [
+    {
+      "id": "arq-panel-001",
+      "name": "Wardrobe gable 1",
+      "normal": "y",
+      "length": 2200,
+      "width": 600,
+      "thickness": 18,
+      "position": [
+        1100,
+        9,
+        300
+      ],
+      "materialId": "plywood",
+      "grain": "length"
+    },
+    {
+      "id": "arq-panel-002",
+      "name": "Wardrobe gable 2",
+      "normal": "y",
+      "length": 2200,
+      "width": 600,
+      "thickness": 18,
+      "position": [
+        3330,
+        9,
+        300
+      ],
+      "materialId": "plywood",
+      "grain": "length"
+    },
+    {
+      "id": "arq-panel-003",
+      "name": "Back panel",
+      "normal": "y",
+      "length": 1800,
+      "width": 2200,
+      "thickness": 6,
+      "position": [
+        900,
+        3,
+        1700
+      ],
+      "materialId": "plywood",
+      "grain": "width"
+    }
+  ],
+  "materials": [
+    {
+      "id": "plywood",
+      "name": "Plywood / sheet material",
+      "color": "#d9b380"
+    }
+  ],
+  "stocks": [],
+  "unit": "mm",
+  "precision": 16,
+  "kerf": 3,
+  "margin": 10,
+  "cutStyle": "guillotine"
+}
