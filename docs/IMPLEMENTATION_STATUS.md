@@ -129,3 +129,20 @@ These are candidates, not verified dependencies of this application. Reuse requi
 - The viewer is a schematic rectangular-envelope editor, not CAD. It does not define joint geometry, mating faces, hardware, mechanisms, collision, clearance, load, stability or manufacturing validation. AgentCAD still exports the existing flat panel layout and does not consume this transform model.
 - Automated model / viewer tests and Android byte-for-byte asset staging checks are added. CI outcome is pending until the latest commit's workflows finish. Physical-device interaction and screenshot visual QA remain outstanding.
 - Detailed scope: docs/ASSEMBLY_EDITOR.md.
+
+
+## 9. V7 Experience Studio and browser acceptance
+
+- Added ten optional visual prototypes in experience-lab.js: particle scatter, blueprint reveal, gravity page, exploded component study, jelly cards, page road, furniture finish spin, local photo tunnel, spiral gallery and letter portal.
+- Desktop-sized canvas uses 90,000 points; smaller viewports use an 18,000-point budget. Canvas scenes activate only when selected and pause while the document is hidden.
+- The photo tunnel reuses the local room-photo preview; it does not upload the image.
+- Added Playwright 1.66.0 desktop Chromium and Pixel 7 mobile-emulation tests. Coverage includes all ten scenes, key scene interactions, reduced motion, local image usage, the assembly viewer and responsive picker layout.
+- CI includes screenshot / trace artifact upload. Passing emulation tests are not physical Android acceptance.
+
+## 10. Application asset modularisation
+
+- Extracted the inline style block to design-tokens.css and app.css.
+- Extracted the main application controller into app.js.
+- Kept room model, room geometry UI, design visuals, schematic assembly model/viewer and Experience Studio in their own files.
+- Android staging copies all assets and compares source/staged bytes.
+- The page entry point is now approximately 20 KB instead of approximately 85 KB. This is a structural split only; the concept catalogue and portions of the main controller are still coupled and need further domain-level extraction.
