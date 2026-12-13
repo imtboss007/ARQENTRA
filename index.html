@@ -149,11 +149,12 @@
 @media(prefers-reduced-motion:reduce){.assembly-part{transition:none!important}}
 
 </style>
+<link rel="stylesheet" href="./experience-lab.css">
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><span class="brand-mark">A</span><span>ARQENTRA<small>SPACE TO MAKE</small></span></div>
-  <nav class="nav" aria-label="Main navigation"><a href="#studio">Studio</a><a href="#ideas">Possibilities</a><a href="#build-pack">Build pack</a><a class="nav-cta" href="#studio">Start a space ↗</a></nav>
+  <nav class="nav" aria-label="Main navigation"><a href="#studio">Studio</a><a href="#ideas">Possibilities</a><a href="#build-pack">Build pack</a><a href="#experienceLab">Experience Lab</a><a class="nav-cta" href="#studio">Start a space ↗</a></nav>
 </header>
 <main class="shell" id="studio">
   <div class="eyebrow">Interior design · Furniture invention · Fabrication intelligence</div>
@@ -275,6 +276,29 @@
       <div class="build-warning"><b>Engineering status: concept planning only.</b> Cost figures are indicative planning estimates, not supplier quotations. This prototype does not validate wall conditions, loads, tipping, hinges, slides, welds, electrical safety, joinery allowances or CNC toolpaths. A qualified fabricator / engineer must verify the final design before manufacture.</div>
     </section>
   </section>
+  <section class="experience-lab" id="experienceLab" aria-labelledby="experienceLabHeading">
+    <div class="experience-lab-header">
+      <div><div class="eyebrow">V7 / CREATIVE EXPERIENCE STUDIO</div><h2 id="experienceLabHeading">Ten ways to experience an idea.</h2><p>Optional, isolated prototypes for motion, product storytelling and visual exploration. They do not change room data, routes or the manufacturing brief.</p></div>
+      <span class="experience-count">10 INTERACTIVE STUDIES</span>
+    </div>
+    <div class="experience-picker" role="group" aria-label="Choose a visual experience">
+      <button type="button" class="experience-pick" data-experience="particles" aria-pressed="false"><span>01 / Point cloud</span><strong>Particle scatter</strong></button>
+      <button type="button" class="experience-pick" data-experience="blueprint" aria-pressed="false"><span>02 / Reveal</span><strong>Blueprint reveal</strong></button>
+      <button type="button" class="experience-pick" data-experience="gravity" aria-pressed="false"><span>03 / Physics</span><strong>Gravity page</strong></button>
+      <button type="button" class="experience-pick" data-experience="exploded" aria-pressed="false"><span>04 / Product</span><strong>Exploded view</strong></button>
+      <button type="button" class="experience-pick" data-experience="jelly" aria-pressed="false"><span>05 / Elastic</span><strong>Jelly scroll</strong></button>
+      <button type="button" class="experience-pick" data-experience="road" aria-pressed="false"><span>06 / Fly-through</span><strong>Page road</strong></button>
+      <button type="button" class="experience-pick" data-experience="flavor" aria-pressed="false"><span>07 / Configurator</span><strong>Finish spin</strong></button>
+      <button type="button" class="experience-pick" data-experience="photo" aria-pressed="false"><span>08 / Depth</span><strong>Photo tunnel</strong></button>
+      <button type="button" class="experience-pick" data-experience="spiral" aria-pressed="false"><span>09 / Gallery</span><strong>Spiral gallery</strong></button>
+      <button type="button" class="experience-pick" data-experience="letter" aria-pressed="false"><span>10 / Type</span><strong>Letter portal</strong></button>
+    </div>
+    <div class="experience-viewer">
+      <div class="experience-viewer-head"><div><strong id="experienceTitle">Choose an experience</strong><p id="experienceDescription">Ten optional visual techniques, kept separate from the primary room-planning flow.</p></div></div>
+      <div class="experience-preview" id="experiencePreview" aria-live="polite"><div class="experience-placeholder">Select any visual experience. Heavy previews start only after selection.</div></div>
+    </div>
+    <p class="experience-lab-footnote">Performance note: canvas scenes run only while selected and pause when the tab is hidden. Particle count adapts to viewport size. Reduced-motion preferences are respected. The photo tunnel reads only the local room-photo preview already loaded above.</p>
+  </section>
   <footer class="footer"><span><i class="status-dot"></i>Local-first prototype · No account or paid service required</span><span>ARQENTRA · SPACE TO MAKE · v0.1.0</span></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -283,6 +307,7 @@
   <script src="./design-visuals.js"></script>
   <script src="./assembly-model.js"></script>
   <script src="./assembly-viewer.js"></script>
+  <script src="./experience-lab.js"></script>
   <script>
 (function(){
 "use strict";
@@ -529,6 +554,7 @@ $("exportCsv").addEventListener("click",()=>{downloadCsv();toast("Panel schedule
 $("exportDxf").addEventListener("click",()=>{downloadDxf();toast("Panel-outline DXF exported.")});
 $("printPack").addEventListener("click",()=>window.print());
 restore();ROOM_GEOMETRY.render();updateRoom();
+window.ARQENTRA_EXPERIENCE_LAB_INSTANCE=window.ARQENTRA_EXPERIENCE_LAB.init(document.getElementById("experienceLab"));
 })();
 </script>
 </body></html>
