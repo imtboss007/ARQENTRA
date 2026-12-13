@@ -35,23 +35,12 @@
 
   function placeDraftLayout(components) {
     let x = 0;
-    let y = 0;
-    let rowDepth = 0;
-    let inRow = 0;
     components.forEach(function (component) {
-      if (inRow >= 3) {
-        y += Math.max(rowDepth, 100) + DEFAULT_GAP_MM;
-        x = 0;
-        rowDepth = 0;
-        inRow = 0;
-      }
-      component.positionMM = { x:safePosition(x), y:safePosition(y), z:0 };
+      component.positionMM = { x:safePosition(x), y:0, z:0 };
       component.rotationDeg = { x:0, y:0, z:0 };
       component.placementStatus = "draft";
       component.visible = true;
       x += component.sizeMM.x + DEFAULT_GAP_MM;
-      rowDepth = Math.max(rowDepth, component.sizeMM.y);
-      inRow += 1;
     });
     return components;
   }
