@@ -139,3 +139,30 @@
 @media(max-width:850px){.assembly-grid{grid-template-columns:1fr}.assembly-stage svg{min-height:220px}}
 @media(max-width:520px){.assembly-heading-row{flex-direction:column}.assembly-heading-row .secondary{width:100%}.assembly-number-grid{gap:5px}.assembly-controls{padding:10px}}
 @media(prefers-reduced-motion:reduce){.assembly-part{transition:none!important}}
+
+/* Measured-room furniture placement and fit review */
+.placement-lab{border-top:1px solid var(--line);padding-top:18px}
+.placement-heading h3{margin:0 0 5px}
+.placement-heading p{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 12px;max-width:760px}
+.placement-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.placement-controls label{font-size:9px;color:var(--muted);min-width:0}
+.placement-controls input,.placement-controls select{display:block;width:100%;min-width:0;margin-top:5px;border:1px solid var(--line);border-radius:8px;padding:9px 8px;background:#fff;color:var(--ink);font:inherit;font-size:10px}
+.placement-controls input:focus-visible,.placement-controls select:focus-visible{outline:2px solid var(--olive-dark);outline-offset:2px}
+.placement-plan-wrap{background:#f4f1e9;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.placement-plan-svg{display:block;width:100%;height:auto;max-height:500px}
+.placement-room-label{font:700 10px system-ui,sans-serif;fill:#4d5546;letter-spacing:.08em}
+.placement-obstacle{fill:#bd765c;fill-opacity:.55;stroke:#87523e;stroke-width:1.5}
+.placement-furniture{fill:#7d8b6d;fill-opacity:.72;stroke:#46513d;stroke-width:2}
+.placement-furniture.failed{fill:#bc765c;stroke:#8a4934}
+.placement-furniture-label{font:700 9px system-ui,sans-serif;fill:#252821}
+.placement-muted{font:9px system-ui,sans-serif;fill:#77796f}
+.placement-status{font-size:9px;line-height:1.5;background:#f4f1ea;border-left:3px solid var(--olive);padding:9px 11px;border-radius:6px;color:var(--muted);margin-top:9px}
+.placement-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:9px 0 0}
+.placement-checks li{font-size:9px;line-height:1.45;padding:8px 10px;border-radius:8px;background:#f4f1ea;border:1px solid var(--line)}
+.placement-checks li strong{display:block;font-size:9px;color:var(--ink);margin-bottom:3px}
+.placement-checks li[data-status="failed"]{background:#f8e9e3;border-color:#e5c5b8}
+.placement-checks li[data-status="passed"]{background:#edf3e9;border-color:#d5dfcd}
+.placement-checks li[data-status="warning"]{background:#f7f0df;border-color:#e8dcbf}
+@media(max-width:850px){.placement-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.placement-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.placement-checks{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.placement-lab *{transition:none!important;animation:none!important}}
