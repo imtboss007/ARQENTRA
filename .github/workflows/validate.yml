@@ -27,3 +27,28 @@ jobs:
           python-version: "3.12"
       - name: Compile AgentCAD example script
         run: python -m py_compile examples/agentcad/panel_layout_example.py
+
+  agentcad-step-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install local AgentCAD
+        run: python -m pip install "agentcad==0.8.5"
+      - name: Initialize local CAD project
+        run: agentcad init --name arqentra-ci
+      - name: Generate STEP from example furniture panels
+        run: agentcad run examples/agentcad/panel_layout_example.py --label ci-smoke --no-daemon > agentcad-result.json
+      - name: Verify STEP artifact
+        run: python scripts/verify-agentcad-result.py agentcad-result.json
+      - name: Upload STEP smoke-test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arqentra-agentcad-smoke-step
+          path: arqentra-agentcad-smoke.step
+          if-no-files-found: error
