@@ -167,7 +167,7 @@
       } else if(id==="jelly"){
         rootElement.querySelectorAll(".jelly-card").forEach(function(card){card.addEventListener("click",function(){card.classList.toggle("jelly-active")})});
       } else if(id==="road"){
-        const button=$("#roadToggle");button.addEventListener("click",function(){driveActive=!driveActive;button.textContent=driveActive?"Resume journey":"Pause journey";if(reduced)return;if(!driveActive){if(frameId)cancelAnimationFrame(frameId);frameId=0}else initCanvas("road")});
+        const button=$("#roadToggle");button.addEventListener("click",function(){driveActive=!driveActive;button.textContent=driveActive?"Pause journey":"Resume journey";if(reduced)return;if(!driveActive){if(frameId)cancelAnimationFrame(frameId);frameId=0}else initCanvas("road")});
         driveActive=true;
       } else if(id==="flavor"){
         const select=$("#finishSelector"),object=$("#finishSpinObject"),label=$("#finishLabel");
