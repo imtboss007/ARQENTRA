@@ -9,7 +9,7 @@ The GitHub Actions workflow `.github/workflows/android-apk.yml` builds a debug A
 The workflow:
 1. Installs the pinned-major Capacitor toolchain.
 2. Runs the existing static and export validation scripts.
-3. Stages the existing `index.html` without rewriting its application logic.
+3. Stages `index.html` and both local room-geometry modules without rewriting their application logic; a CI test checks all staged assets.
 4. Generates the Android project with Capacitor.
 5. Builds `assembleDebug` and verifies the package ID.
 6. Uploads `ARQENTRA-Android-Debug-APK`.
