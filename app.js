@@ -7,7 +7,11 @@ const ROOM_MODEL=window.ARQENTRA_ROOM_MODEL;
 const DESIGN_VISUALS=window.ARQENTRA_DESIGN_VISUALS;
 const ASSEMBLY_MODEL=window.ARQENTRA_ASSEMBLY_MODEL;
 const ASSEMBLY_VIEWER=window.ARQENTRA_ASSEMBLY_VIEWER;
+const PLACEMENT_MODEL=window.ARQENTRA_PLACEMENT_MODEL;
 let visualMode="concept";
+let furniturePlacement=PLACEMENT_MODEL.create();
+let furniturePlacementConceptId=null;
+let savedFurniturePlacements={};
 let assemblyState=null;
 let assemblyCache={};
 let savedAssemblyStates={};
@@ -15,7 +19,7 @@ let selectedAssemblyId="";
 let assemblyDrag=null;
 const ROOM_GEOMETRY=window.ARQENTRA_ROOM_GEOMETRY.createEditor({
   getContext:()=>({widthMM:+$("roomW").value||0,depthMM:+$("roomD").value||0,heightMM:+$("roomH").value||0,dimensionSource:$("roomDimensionSource").value,dimensionConfidence:$("roomDimensionConfidence").value}),
-  onChange:()=>save()
+  onChange:()=>{renderFurniturePlacement();save()}
 });
 const library={
 living:[
@@ -64,7 +68,7 @@ else{parts=[["Main top / surface",1,w,d,"25 mm board / timber","Cut · edge fini
 return parts.map(p=>{let mat=p[4].toLowerCase(),explicit=/18\s*\/\s*25/.test(mat)?null:mat.match(/(\d+)\s*mm/i),name=p[0].toLowerCase(),isFrame=/(rail|frame|tube|support|apron|bracket)/.test(name)||/(steel|ms tube|metal)/.test(mat),isPanel=/(panel|leaf|top|shelf|slat|gable)/.test(name),thicknessMM=explicit?+explicit[1]:(isFrame&&!isPanel?null:defaultT);return {name:p[0],qty:p[1],width:Math.round(p[2]),height:Math.round(p[3]),thicknessMM,thicknessStatus:thicknessMM?"Nominal assumption":"Separate frame / fabrication detail required",material:p[4],operation:p[5]}})}
 function hardware(c){let hs=c.hardware||[];return hs.map((x,i)=>({item:x,qty:i===0?"1 set":"As required",notes:"Confirm manufacturer rating, fixing and clearance"}))}
 function renderVisualMode(){if(!selected)return;let w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h,parts=makeParts(selected,w,d,h),info=DESIGN_VISUALS.modeInfo(visualMode);$("visualModeTitle").textContent=info.title;$("visualModeNote").textContent=info.note;if(visualMode==="blueprint")$("detailVisual").innerHTML=DESIGN_VISUALS.blueprint({title:selected.title,widthMM:w,depthMM:d,heightMM:h,parts});else if(visualMode==="parts")$("detailVisual").innerHTML=DESIGN_VISUALS.partsSpread({title:selected.title,parts});else $("detailVisual").innerHTML=artSvg(selected);document.querySelectorAll("[data-visual-mode]").forEach(button=>{let active=button.dataset.visualMode===visualMode;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))})}
-function selectConcept(id){selected=concepts.find(c=>c.id===id);if(!selected)return;visualMode="concept";let w=selected.w,d=selected.d,h=selected.h;$("detailTitle").textContent=selected.title;$("detailDesc").textContent=selected.tagline;$("detailFacts").innerHTML='<div class="fact"><span>Planning estimate</span><strong>'+money(selected.cost)+'</strong></div><div class="fact"><span>Budget position</span><strong>'+(selected.budgetFit?"Within budget":"Over budget")+'</strong></div><div class="fact"><span>Build approach</span><strong>'+selected.materials+'</strong></div><div class="fact"><span>Mechanism</span><strong>'+selected.features[0]+'</strong></div>';$("detailNote").innerHTML="<b>Design intent · </b>"+selected.features.join(" · ")+". Priority: "+readInputs().priority+". Workshop capabilities: "+(readInputs().shops.join(", ")||"not specified")+". Style direction: "+readInputs().style+". Site notes: "+(readInputs().constraints||"none supplied")+". ";$("designW").value=w;$("designD").value=d;$("designH").value=h;if(!$("panelThickness").value)$("panelThickness").value="18";renderSchedule();renderVisualMode();renderAssembly();$("build-pack").classList.remove("hide");$("build-pack").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});renderConcepts()}
+function selectConcept(id){if(selected&&furniturePlacement)savedFurniturePlacements[selected.id]=PLACEMENT_MODEL.normalize(furniturePlacement);selected=concepts.find(c=>c.id===id);if(!selected)return;visualMode="concept";let w=selected.w,d=selected.d,h=selected.h;$("detailTitle").textContent=selected.title;$("detailDesc").textContent=selected.tagline;$("detailFacts").innerHTML='<div class="fact"><span>Planning estimate</span><strong>'+money(selected.cost)+'</strong></div><div class="fact"><span>Budget position</span><strong>'+(selected.budgetFit?"Within budget":"Over budget")+'</strong></div><div class="fact"><span>Build approach</span><strong>'+selected.materials+'</strong></div><div class="fact"><span>Mechanism</span><strong>'+selected.features[0]+'</strong></div>';$("detailNote").innerHTML="<b>Design intent · </b>"+selected.features.join(" · ")+". Priority: "+readInputs().priority+". Workshop capabilities: "+(readInputs().shops.join(", ")||"not specified")+". Style direction: "+readInputs().style+". Site notes: "+(readInputs().constraints||"none supplied")+". ";$("designW").value=w;$("designD").value=d;$("designH").value=h;if(!$("panelThickness").value)$("panelThickness").value="18";renderSchedule();renderVisualMode();renderAssembly();activateFurniturePlacement();renderFurniturePlacement();$("build-pack").classList.remove("hide");$("build-pack").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});renderConcepts()}
 function renderSchedule(){if(!selected)return;let w=+ $("designW").value,d=+$("designD").value,h=+$("designH").value;if(w<=0||d<=0||h<=0)return;let rows=makeParts(selected,w,d,h);$("partsBody").innerHTML=rows.map(p=>"<tr><td>"+p.name+"</td><td>"+p.qty+"</td><td>"+p.width+" × "+p.height+" × "+(p.thicknessMM?p.thicknessMM+" mm nominal":"TBC · frame")+"</td><td>"+p.material+"</td><td>"+p.operation+"</td></tr>").join("");$("hardwareBody").innerHTML=hardware(selected).map(p=>"<tr><td>"+p.item+"</td><td>"+p.qty+"</td><td>"+p.notes+"</td></tr>").join("");let steps=["Confirm site dimensions, wall construction, skirting, doors, windows and service locations.","Approve material grade, finish, edge treatment and hardware manufacturer.","Create detailed joinery / weldment drawings with all offsets, clearances and fixing points.","Make a full-scale mechanism mock-up; verify travel, locking, pinch points and stability.","Cut, edge-finish and assemble the carcass / frame; dry-fit moving parts.","Install, level, test all movement under intended load and complete final inspection."];$("stepsList").innerHTML=steps.map(s=>"<li>"+s+"</li>").join("");$("detailNote").innerHTML="<b>Design intent · </b>"+selected.features.join(" · ")+". Current editable envelope: "+w+" × "+d+" × "+h+" mm."}
 function escapeAssemblyText(value){return String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function currentAssemblyParts(){if(!selected)return [];let w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h;return makeParts(selected,w,d,h)}
@@ -77,6 +81,52 @@ assemblyState=saved?ASSEMBLY_MODEL.restore(saved,currentAssemblyParts(),selected
 selectedAssemblyId=assemblyState.components.length?assemblyState.components[0].id:"";
 }else assemblyState=ASSEMBLY_MODEL.reconcile(assemblyState,currentAssemblyParts(),selected.id);
 assemblyCache[selected.id]=ASSEMBLY_MODEL.serialize(assemblyState);
+}
+function activateFurniturePlacement(){
+if(!selected)return;
+if(furniturePlacementConceptId&&furniturePlacementConceptId!==selected.id)savedFurniturePlacements[furniturePlacementConceptId]=PLACEMENT_MODEL.normalize(furniturePlacement);
+if(furniturePlacementConceptId!==selected.id){
+furniturePlacement=PLACEMENT_MODEL.normalize(savedFurniturePlacements[selected.id]||PLACEMENT_MODEL.create());
+furniturePlacementConceptId=selected.id;
+}
+}
+function currentFurniturePlacementReview(){
+if(!selected)return null;
+activateFurniturePlacement();
+let w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h;
+return PLACEMENT_MODEL.validate(buildRoomModel(readInputs()),{widthMM:w,depthMM:d,heightMM:h},furniturePlacement);
+}
+function renderFurniturePlacement(){
+if(!selected)return;
+activateFurniturePlacement();
+$("placementX").value=furniturePlacement.xMM===null?"":furniturePlacement.xMM;
+$("placementY").value=furniturePlacement.yMM===null?"":furniturePlacement.yMM;
+$("placementRotation").value=String(furniturePlacement.rotationDeg);
+$("placementWallClearance").value=furniturePlacement.wallClearanceMM===null?"":furniturePlacement.wallClearanceMM;
+$("placementDoorwayClearance").value=furniturePlacement.doorwayClearanceMM===null?"":furniturePlacement.doorwayClearanceMM;
+let roomModel=buildRoomModel(readInputs()),w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h;
+let design={widthMM:w,depthMM:d,heightMM:h};
+let result=PLACEMENT_MODEL.validate(roomModel,design,furniturePlacement);
+$("furniturePlacementPlan").innerHTML=PLACEMENT_MODEL.planSvg(roomModel,design,furniturePlacement);
+let counts=result.counts;
+$("furniturePlacementStatus").textContent="Placement review: "+result.status.replace("_"," ")+" · "+counts.passed+" passed · "+counts.failed+" failed · "+counts.warning+" warning · "+counts.not_evaluated+" not evaluated. This is a 2D footprint / bounding-volume check, not a structural or installation approval.";
+$("furniturePlacementChecks").innerHTML=result.checks.map(check=>'<li data-status="'+check.status+'"><strong>'+escapeAssemblyText(check.label)+' · '+check.status.replace("_"," ")+'</strong>'+escapeAssemblyText(check.message)+'</li>').join("");
+if(furniturePlacementConceptId)savedFurniturePlacements[furniturePlacementConceptId]=PLACEMENT_MODEL.normalize(furniturePlacement);
+}
+function updateFurniturePlacement(){
+if(!selected)return;
+activateFurniturePlacement();
+furniturePlacement=PLACEMENT_MODEL.normalize({
+xMM:$("placementX").value===""?null:$("placementX").value,
+yMM:$("placementY").value===""?null:$("placementY").value,
+rotationDeg:$("placementRotation").value,
+wallClearanceMM:$("placementWallClearance").value===""?null:$("placementWallClearance").value,
+doorwayClearanceMM:$("placementDoorwayClearance").value===""?null:$("placementDoorwayClearance").value,
+elevationMM:furniturePlacement.elevationMM
+});
+savedFurniturePlacements[selected.id]=PLACEMENT_MODEL.normalize(furniturePlacement);
+renderFurniturePlacement();
+save();
 }
 function renderAssembly(){
 if(!selected)return;
@@ -152,7 +202,7 @@ if(next)next.focus();
 });
 }
 function blobDownload(name,text,type){let blob=new Blob([text],{type:type||"text/plain"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function buildData(){let x=readInputs(),w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h,parts=makeParts(selected,w,d,h),roomModel=buildRoomModel(x);ensureAssemblyState();return {product:"ARQENTRA",version:"0.3.0",project:x,roomModel,selectedConcept:{id:selected.id,title:selected.title,type:selected.type,description:selected.tagline,planningEstimateINR:selected.cost,materials:selected.materials,features:selected.features,envelopeMM:{width:w,depth:d,height:h},defaultBoardThicknessMM:+$("panelThickness").value||18,parts,hardware:hardware(selected),assemblyModel:ASSEMBLY_MODEL.serialize(assemblyState),workshopSequence:Array.from($("stepsList").querySelectorAll("li")).map(li=>li.textContent),cadModel:{type:"flat-panel-envelope-layout",modelledPartCount:parts.filter(p=>p.thicknessMM).reduce((n,p)=>n+p.qty,0),unmodelledFrameParts:parts.filter(p=>!p.thicknessMM).map(p=>p.name),layoutSheetWidthMM:2440,layoutGapMM:30}},disclaimer:"Concept-level planning and schematic rectangular component placement only. No verified assembly positions, holes, joinery, edge-banding allowances, grain constraints, hardware clearances, mechanism geometry, collision analysis, structural validation, CAM toolpaths or manufacturing approval."}}
+function buildData(){let x=readInputs(),w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h,parts=makeParts(selected,w,d,h),roomModel=buildRoomModel(x);ensureAssemblyState();activateFurniturePlacement();let placementRecord=PLACEMENT_MODEL.normalize(furniturePlacement),placementReview=PLACEMENT_MODEL.validate(roomModel,{widthMM:w,depthMM:d,heightMM:h},placementRecord);return {product:"ARQENTRA",version:"0.3.0",project:x,roomModel,furniturePlacement:placementRecord,placementReview,selectedConcept:{id:selected.id,title:selected.title,type:selected.type,description:selected.tagline,planningEstimateINR:selected.cost,materials:selected.materials,features:selected.features,envelopeMM:{width:w,depth:d,height:h},defaultBoardThicknessMM:+$("panelThickness").value||18,parts,hardware:hardware(selected),assemblyModel:ASSEMBLY_MODEL.serialize(assemblyState),workshopSequence:Array.from($("stepsList").querySelectorAll("li")).map(li=>li.textContent),cadModel:{type:"flat-panel-envelope-layout",modelledPartCount:parts.filter(p=>p.thicknessMM).reduce((n,p)=>n+p.qty,0),unmodelledFrameParts:parts.filter(p=>!p.thicknessMM).map(p=>p.name),layoutSheetWidthMM:2440,layoutGapMM:30}},disclaimer:"Concept-level planning and schematic rectangular component placement only. No verified assembly positions, holes, joinery, edge-banding allowances, grain constraints, hardware clearances, mechanism geometry, collision analysis, structural validation, CAM toolpaths or manufacturing approval."}}
 function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"'}
 function downloadCsv(){let p=buildData().selectedConcept;let lines=[["Part","Quantity","Width mm","Length mm","Thickness mm","Thickness status","Material","Operation"].join(",")];p.parts.forEach(x=>lines.push([x.name,x.qty,x.width,x.height,x.thicknessMM??"",x.thicknessStatus,x.material,x.operation].map(csvCell).join(",")));blobDownload("arqentra-panel-schedule.csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8")}
 function downloadOpenPlan(){
@@ -220,8 +270,8 @@ function downloadAgentCad(){let data=buildData(),json=JSON.stringify(JSON.string
 'print("Layout sheet width (reference only):", SHEET_WIDTH_MM, "mm")',
 'print("This is a flat panel-envelope layout, not an assembled furniture model or CAM program.")',
 ''].join("\n");blobDownload("arqentra-agentcad-panel-model.py",script,"text/x-python");toast("AgentCAD model script exported. Use the local steps in the AgentCAD guide.");}
-function save(){let x=readInputs();try{if(assemblyState)assemblyCache[assemblyState.conceptId]=ASSEMBLY_MODEL.serialize(assemblyState);localStorage.setItem("arqentra-space-project",JSON.stringify({schemaVersion:3,inputs:x,roomModel:buildRoomModel(x),selectedId:selected?selected.id:null,assemblyStates:Object.assign({},savedAssemblyStates,assemblyCache)}))}catch(e){toast("Browser storage is unavailable; your brief will not persist after closing this tab.")}}
-function restore(){try{let saved=JSON.parse(localStorage.getItem("arqentra-space-project")||"null");if(saved&&saved.inputs){$("projectName").value=saved.inputs.name;$("roomType").value=saved.inputs.room;$("roomW").value=saved.inputs.w;$("roomD").value=saved.inputs.d;$("roomH").value=saved.inputs.h;$("budget").value=saved.inputs.budget;$("style").value=saved.inputs.style;$("priority").value=saved.inputs.priority||"storage";$("constraints").value=saved.inputs.constraints||"";$("panelThickness").value=saved.inputs.panelThickness||18;$("roomDimensionSource").value=saved.inputs.dimensionSource||saved.roomModel?.dimensionProvenance?.source||"unknown";$("roomDimensionConfidence").value=saved.inputs.dimensionConfidence||saved.roomModel?.dimensionProvenance?.confidence||"unknown";ROOM_GEOMETRY.setElements(saved.roomModel?.elements||saved.inputs.roomElements||[]);savedAssemblyStates=saved.assemblyStates||{};if(saved.assemblyModel&&saved.assemblyModel.conceptId)savedAssemblyStates[saved.assemblyModel.conceptId]=saved.assemblyModel;let savedShops=Array.isArray(saved.inputs.shops)?saved.inputs.shops:[];document.querySelectorAll('input[name="shop"]').forEach(el=>el.checked=savedShops.includes(el.value));updateRoom()}}catch(e){ROOM_GEOMETRY.setElements([])}}
+function save(){let x=readInputs();try{if(selected&&furniturePlacement)savedFurniturePlacements[selected.id]=PLACEMENT_MODEL.normalize(furniturePlacement);if(assemblyState)assemblyCache[assemblyState.conceptId]=ASSEMBLY_MODEL.serialize(assemblyState);localStorage.setItem("arqentra-space-project",JSON.stringify({schemaVersion:4,inputs:x,roomModel:buildRoomModel(x),selectedId:selected?selected.id:null,assemblyStates:Object.assign({},savedAssemblyStates,assemblyCache),furniturePlacements:savedFurniturePlacements}))}catch(e){toast("Browser storage is unavailable; your brief will not persist after closing this tab.")}}
+function restore(){try{let saved=JSON.parse(localStorage.getItem("arqentra-space-project")||"null");if(saved&&saved.inputs){$("projectName").value=saved.inputs.name;$("roomType").value=saved.inputs.room;$("roomW").value=saved.inputs.w;$("roomD").value=saved.inputs.d;$("roomH").value=saved.inputs.h;$("budget").value=saved.inputs.budget;$("style").value=saved.inputs.style;$("priority").value=saved.inputs.priority||"storage";$("constraints").value=saved.inputs.constraints||"";$("panelThickness").value=saved.inputs.panelThickness||18;$("roomDimensionSource").value=saved.inputs.dimensionSource||saved.roomModel?.dimensionProvenance?.source||"unknown";$("roomDimensionConfidence").value=saved.inputs.dimensionConfidence||saved.roomModel?.dimensionProvenance?.confidence||"unknown";ROOM_GEOMETRY.setElements(saved.roomModel?.elements||saved.inputs.roomElements||[]);savedAssemblyStates=saved.assemblyStates||{};savedFurniturePlacements=saved.furniturePlacements||{};if(saved.assemblyModel&&saved.assemblyModel.conceptId)savedAssemblyStates[saved.assemblyModel.conceptId]=saved.assemblyModel;let savedShops=Array.isArray(saved.inputs.shops)?saved.inputs.shops:[];document.querySelectorAll('input[name="shop"]').forEach(el=>el.checked=savedShops.includes(el.value));updateRoom()}}catch(e){ROOM_GEOMETRY.setElements([])}}
 function toast(msg){let el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300)}
 $("addDoor").addEventListener("click",()=>ROOM_GEOMETRY.add("door"));$("addWindow").addEventListener("click",()=>ROOM_GEOMETRY.add("window"));$("addColumn").addEventListener("click",()=>ROOM_GEOMETRY.add("column"));$("addBeam").addEventListener("click",()=>ROOM_GEOMETRY.add("beam"));$("addObstruction").addEventListener("click",()=>ROOM_GEOMETRY.add("obstruction"));$("roomDimensionSource").addEventListener("change",()=>{ROOM_GEOMETRY.update();save()});$("roomDimensionConfidence").addEventListener("change",()=>{ROOM_GEOMETRY.update();save()});
 $("generateBtn").addEventListener("click",generate);
@@ -231,13 +281,14 @@ $("assemblyVisible").addEventListener("change",event=>{ASSEMBLY_MODEL.setVisible
 document.querySelectorAll("[data-assembly-transform]").forEach(input=>input.addEventListener("change",()=>updateAssemblyTransform(input)));
 $("resetAssembly").addEventListener("click",()=>{ensureAssemblyState();assemblyState=ASSEMBLY_MODEL.resetLayout(assemblyState);selectedAssemblyId=assemblyState.components[0]?.id||"";renderAssembly();save();toast("Draft component layout reset.")});
 $("exportAssemblyCsv").addEventListener("click",exportAssemblyCsv);
+["placementX","placementY","placementRotation","placementWallClearance","placementDoorwayClearance"].forEach(id=>$(id).addEventListener("change",updateFurniturePlacement));
 bindAssemblyViewer();
 ["designW","designD","designH","panelThickness"].forEach(id=>$(id).addEventListener("change",renderVisualMode));
 ["roomW","roomD","roomH","budget","roomType"].forEach(id=>$(id).addEventListener("input",()=>{updateRoom();save()}));
 $("style").addEventListener("change",save);$("priority").addEventListener("change",save);$("constraints").addEventListener("input",save);$("projectName").addEventListener("input",save);document.querySelectorAll('input[name="shop"]').forEach(el=>el.addEventListener("change",save));
 $("roomPhoto").addEventListener("change",e=>{let file=e.target.files&&e.target.files[0];if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast("Choose a JPG, PNG or WebP image.");return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);let img=document.createElement("img");img.src=photoUrl;img.alt="Uploaded room photograph";let stage=$("roomStage");let old=stage.querySelector("img");if(old)old.remove();stage.appendChild(img);$("roomPlaceholder").classList.add("hide");$("removePhoto").classList.remove("hide");$("roomStatus").textContent="Photo preview · local only";toast("Room photo loaded on this device.")});
 $("removePhoto").addEventListener("click",()=>{let img=$("roomStage").querySelector("img");if(img)img.remove();$("roomPlaceholder").classList.remove("hide");$("removePhoto").classList.add("hide");$("roomPhoto").value="";if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$("roomStatus").textContent="Illustrative room view"});
-["designW","designD","designH"].forEach(id=>$(id).addEventListener("change",()=>{renderSchedule();renderAssembly();save()}));$("panelThickness").addEventListener("change",()=>{renderSchedule();renderAssembly();save()});
+["designW","designD","designH"].forEach(id=>$(id).addEventListener("change",()=>{renderSchedule();renderAssembly();renderFurniturePlacement();save()}));$("panelThickness").addEventListener("change",()=>{renderSchedule();renderAssembly();renderFurniturePlacement();save()});
 $("exportOpenPlan").addEventListener("click",downloadOpenPlan);$("exportAgentCad").addEventListener("click",downloadAgentCad);$("exportPanelizer").addEventListener("click",downloadPanelizer);$("exportJson").addEventListener("click",()=>{blobDownload("arqentra-project.json",JSON.stringify(buildData(),null,2),"application/json");toast("Project JSON exported.")});
 $("exportCsv").addEventListener("click",()=>{downloadCsv();toast("Panel schedule exported.")});
 $("exportDxf").addEventListener("click",()=>{downloadDxf();toast("Panel-outline DXF exported.")});
