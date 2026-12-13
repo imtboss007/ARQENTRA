@@ -47,7 +47,7 @@ assert.match(csv, /Component ID/);
 assert.match(csv, /"Shelf <A&B>"/);
 
 const svg = viewer.render({components:state.components,selectedId:state.components[0].id});
-assert.match(svg, /Schematic component envelopes/);
+assert.match(svg, /Schematic envelope assembly/);
 assert.match(svg, /data-component-id="component-1-1"/);
 assert.match(svg, /Shelf &lt;A&amp;B&gt;/);
 assert.match(svg, /assembly-face-top/);
