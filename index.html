@@ -154,7 +154,7 @@ function renderSchedule(){if(!selected)return;let w=+ $("designW").value,d=+$("d
 function blobDownload(name,text,type){let blob=new Blob([text],{type:type||"text/plain"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function buildData(){let x=readInputs(),w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h,parts=makeParts(selected,w,d,h);return {product:"ARQENTRA",version:"0.2.0",project:x,selectedConcept:{id:selected.id,title:selected.title,type:selected.type,description:selected.tagline,planningEstimateINR:selected.cost,materials:selected.materials,features:selected.features,envelopeMM:{width:w,depth:d,height:h},defaultBoardThicknessMM:+$("panelThickness").value||18,parts,hardware:hardware(selected),workshopSequence:Array.from($("stepsList").querySelectorAll("li")).map(li=>li.textContent),cadModel:{type:"flat-panel-envelope-layout",modelledPartCount:parts.filter(p=>p.thicknessMM).reduce((n,p)=>n+p.qty,0),unmodelledFrameParts:parts.filter(p=>!p.thicknessMM).map(p=>p.name),layoutSheetWidthMM:2440,layoutGapMM:30}},disclaimer:"Concept-level planning and panel-envelope geometry only. No holes, joinery, edge-banding allowances, grain constraints, hardware clearances, mechanism geometry, structural validation, CAM toolpaths or manufacturing approval."}}
 function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"'}
-function downloadCsv(){let p=buildData().selectedConcept;let lines=[["Part","Quantity","Width mm","Length mm","Thickness mm","Thickness status","Material","Operation"].join(",")];p.parts.forEach(x=>lines.push([x.name,x.qty,x.width,x.height,x.thicknessMM??"",x.thicknessStatus,x.material,x.operation].map(csvCell).join(",")));blobDownload("arqentra-panel-schedule.csv","\\ufeff"+lines.join("\\r\\n"),"text/csv;charset=utf-8")}
+function downloadCsv(){let p=buildData().selectedConcept;let lines=[["Part","Quantity","Width mm","Length mm","Thickness mm","Thickness status","Material","Operation"].join(",")];p.parts.forEach(x=>lines.push([x.name,x.qty,x.width,x.height,x.thicknessMM??"",x.thicknessStatus,x.material,x.operation].map(csvCell).join(",")));blobDownload("arqentra-panel-schedule.csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8")}
 function downloadOpenPlan(){
 let x=readInputs(),w=x.w/10,d=x.d/10,h=x.h/10,t=12,offset=t/2;
 let wallIds=["arq-wall-north","arq-wall-east","arq-wall-south","arq-wall-west"];
@@ -230,8 +230,8 @@ $("roomPhoto").addEventListener("change",e=>{let file=e.target.files&&e.target.f
 $("removePhoto").addEventListener("click",()=>{let img=$("roomStage").querySelector("img");if(img)img.remove();$("roomPlaceholder").classList.remove("hide");$("removePhoto").classList.add("hide");$("roomPhoto").value="";if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$("roomStatus").textContent="Illustrative room view"});
 ["designW","designD","designH"].forEach(id=>$(id).addEventListener("change",renderSchedule));$("panelThickness").addEventListener("change",()=>{renderSchedule();save()});
 $("exportOpenPlan").addEventListener("click",downloadOpenPlan);$("exportAgentCad").addEventListener("click",downloadAgentCad);$("exportPanelizer").addEventListener("click",downloadPanelizer);$("exportJson").addEventListener("click",()=>{blobDownload("arqentra-project.json",JSON.stringify(buildData(),null,2),"application/json");toast("Project JSON exported.")});
-$("exportCsv").addEventListener("click",()=>{downloadCsv();toast("Concept cut list exported.")});
-$("exportDxf").addEventListener("click",()=>{downloadDxf();toast("DXF footprint exported.")});
+$("exportCsv").addEventListener("click",()=>{downloadCsv();toast("Panel schedule exported.")});
+$("exportDxf").addEventListener("click",()=>{downloadDxf();toast("Panel-outline DXF exported.")});
 $("printPack").addEventListener("click",()=>window.print());
 restore();updateRoom();
 })();
