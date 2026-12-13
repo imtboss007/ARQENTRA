@@ -21,12 +21,13 @@ jobs:
         run: |
           node scripts/validate.mjs
           node scripts/test-exports.mjs
+          node scripts/generate-agentcad-smoke.mjs
       - name: Set up Python for generated CAD example syntax
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Compile AgentCAD example script
-        run: python -m py_compile examples/agentcad/panel_layout_example.py
+        run: python -m py_compile examples/agentcad/panel_layout_example.py arqentra-agentcad-smoke.py
 
   agentcad-step-smoke:
     runs-on: ubuntu-latest
@@ -34,6 +35,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate model from ARQENTRA export function
+        run: node scripts/generate-agentcad-smoke.mjs
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -43,7 +50,7 @@ jobs:
       - name: Initialize local CAD project
         run: agentcad init --name arqentra-ci
       - name: Generate STEP from example furniture panels
-        run: agentcad run examples/agentcad/panel_layout_example.py --label ci-smoke --no-daemon --no-preview --no-diff --no-view > agentcad-result.json
+        run: agentcad run arqentra-agentcad-smoke.py --label ci-smoke --no-daemon --no-preview --no-diff --no-view > agentcad-result.json
       - name: Verify STEP artifact
         run: python scripts/verify-agentcad-result.py agentcad-result.json
       - name: Upload STEP smoke-test artifact
