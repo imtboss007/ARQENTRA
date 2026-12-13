@@ -19,7 +19,7 @@ No Node toolchain, paid API, account, or server is required for this prototype.
 - Transformable furniture concepts for living rooms, bedrooms, dining rooms, kitchens, studios and home offices.
 - Select a concept and edit its overall width, depth and height.
 - Concept-level part schedule, hardware list and workshop sequence.
-- Export project brief as JSON, part schedule as CSV, schematic footprint as DXF, or print the brief to PDF from the browser.
+- Export project brief as JSON, part schedule as CSV, a schematic furniture footprint as DXF, an OpenPlan3D-compatible room-shell JSON file, or print the brief to PDF from the browser.
 - Local browser persistence for the room brief.
 
 ## Important engineering boundary
@@ -49,4 +49,4 @@ Show the real space → set the budget → discover spatial and transformable-fu
 5. Add an agent workflow only after model, agent and CAD repository licences and runtime requirements are verified.
 6. Add automated browser, accessibility, responsive and export validation.
 
-See [the current implementation and verification report](docs/IMPLEMENTATION_STATUS.md).
+The room-shell export follows the documented web-project JSON structure of [OpenPlan3D](https://github.com/laanlabs/openPlan3D); it contains a rectangular room boundary only. Add measured doors, windows and columns in the planner before using it for layout.\n\nSee [the current implementation and verification report](docs/IMPLEMENTATION_STATUS.md).
