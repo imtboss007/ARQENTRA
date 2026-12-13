@@ -82,7 +82,7 @@
       </section>
     </div>
     <section class="panel detail hide" id="build-pack">
-      <div class="detail-top"><div><div class="eyebrow">03 / SELECTED CONCEPT</div><h2 id="detailTitle">Workshop brief</h2><p class="detail-sub" id="detailDesc"></p></div><div class="btn-row"><button class="secondary" id="exportJson">Export project JSON</button><button class="secondary" id="exportCsv">Export cut list CSV</button><button class="secondary" id="exportDxf">Export DXF outline</button><button class="secondary" id="printPack">Print brief / PDF</button></div></div>
+      <div class="detail-top"><div><div class="eyebrow">03 / SELECTED CONCEPT</div><h2 id="detailTitle">Workshop brief</h2><p class="detail-sub" id="detailDesc"></p></div><div class="btn-row"><button class="secondary" id="exportOpenPlan">OpenPlan3D room plan JSON</button><button class="secondary" id="exportJson">Export project JSON</button><button class="secondary" id="exportCsv">Export cut list CSV</button><button class="secondary" id="exportDxf">Export DXF outline</button><button class="secondary" id="printPack">Print brief / PDF</button></div></div>
       <div class="detail-grid"><div class="detail-visual" id="detailVisual"></div><div class="detail-facts" id="detailFacts"></div><div class="detail-note" id="detailNote"></div></div>
       <div class="subsection"><h3>Adjust the overall furniture envelope</h3><div class="editable-dims">
         <label>Width (mm)<input id="designW" type="number" min="200" max="6000" step="10"></label>
@@ -154,6 +154,21 @@ function blobDownload(name,text,type){let blob=new Blob([text],{type:type||"text
 function buildData(){let x=readInputs(),w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h;return {product:"ARQENTRA",version:"0.1.0",project:x,selectedConcept:{id:selected.id,title:selected.title,type:selected.type,description:selected.tagline,planningEstimateINR:selected.cost,materials:selected.materials,features:selected.features,envelopeMM:{width:w,depth:d,height:h},parts:makeParts(selected,w,d,h),hardware:hardware(selected),workshopSequence:Array.from($("stepsList").querySelectorAll("li")).map(li=>li.textContent)},disclaimer:"Concept-level planning output only. Not a certified engineering drawing, supplier quotation, structural calculation or CNC toolpath."}}
 function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"'}
 function downloadCsv(){let p=buildData().selectedConcept;let lines=[["Part","Quantity","Width mm","Length mm","Thickness status","Material","Operation"].join(",")];p.parts.forEach(x=>lines.push([x.name,x.qty,x.width,x.height,x.thickness,x.material,x.operation].map(csvCell).join(",")));blobDownload("arqentra-cut-list.csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8")}
+function downloadOpenPlan(){
+let x=readInputs(),w=x.w/10,d=x.d/10,h=x.h/10,t=12,offset=t/2;
+let wallIds=["arq-wall-north","arq-wall-east","arq-wall-south","arq-wall-west"];
+let walls=[
+{id:wallIds[0],start:{x:offset,y:offset},end:{x:w+offset,y:offset},thickness:t,height:h,color:"#444444",details:{material:"drywall",note:"Room shell generated from the user's internal clear dimensions; verify actual wall construction."}},
+{id:wallIds[1],start:{x:w+offset,y:offset},end:{x:w+offset,y:d+offset},thickness:t,height:h,color:"#444444"},
+{id:wallIds[2],start:{x:w+offset,y:d+offset},end:{x:offset,y:d+offset},thickness:t,height:h,color:"#444444"},
+{id:wallIds[3],start:{x:offset,y:d+offset},end:{x:offset,y:offset},thickness:t,height:h,color:"#444444"}
+];
+let typeMap={living:"livingRoom",bedroom:"bedroom",dining:"diningRoom",kitchen:"kitchen",studio:"office",office:"office"};
+let stamp=new Date().toISOString();
+let plan={id:"arqentra-"+Date.now(),name:x.name,description:"ARQENTRA room shell. Internal clear dimensions: "+x.w+" × "+x.d+" × "+x.h+" mm. Assumed wall thickness: 120 mm. Site notes: "+(x.constraints||"None supplied")+". This file does not include measured door/window openings or verified column locations.",createdAt:stamp,updatedAt:stamp,activeFloorId:"arq-ground",floors:[{id:"arq-ground",name:"Ground Floor",level:0,elevation:0,slabThickness:5,walls:walls,doors:[],windows:[],furniture:[],rooms:[{id:"arq-room-1",name:roomNames[x.room],walls:wallIds,roomType:"indoor",floorTexture:"light-oak",details:{roomType:typeMap[x.room]||"livingRoom",ceilingHeight:h,note:"Site notes: "+(x.constraints||"None supplied")+". Add exact door, window, column and service positions before furniture layout."}}],stairs:[],columns:[],textAnnotations:[{id:"arq-note-openings",x:w/2+offset,y:d/2+offset,text:"Add measured doors, windows and columns before layout",fontSize:10,color:"#8e543f"}],annotations:[],measurements:[]}]};
+blobDownload("arqentra-openplan3d-room.openplan.json",JSON.stringify(plan,null,2),"application/json");
+toast("OpenPlan3D-compatible room shell exported. Add measured openings in the planner.");
+}
 function dxfLine(x1,y1,x2,y2){return "0\nLINE\n8\nOUTLINE\n10\n"+x1+"\n20\n"+y1+"\n30\n0\n11\n"+x2+"\n21\n"+y2+"\n31\n0\n"}
 function downloadDxf(){let p=buildData().selectedConcept,w=p.envelopeMM.width,d=p.envelopeMM.depth;let s="0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n";s+=dxfLine(0,0,w,0)+dxfLine(w,0,w,d)+dxfLine(w,d,0,d)+dxfLine(0,d,0,0);s+="0\nTEXT\n8\nNOTES\n10\n0\n20\n"+(d+100)+"\n30\n0\n40\n60\n1\n"+p.title.replace(/[^\x20-\x7E]/g,"")+"\n";s+="0\nENDSEC\n0\nEOF\n";blobDownload("arqentra-concept-footprint.dxf",s,"application/dxf")}
 function save(){let x=readInputs();try{localStorage.setItem("arqentra-space-project",JSON.stringify({inputs:x,selectedId:selected?selected.id:null}))}catch(e){toast("Browser storage is unavailable; your brief will not persist after closing this tab.")}}
@@ -165,7 +180,7 @@ $("style").addEventListener("change",save);$("priority").addEventListener("chang
 $("roomPhoto").addEventListener("change",e=>{let file=e.target.files&&e.target.files[0];if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast("Choose a JPG, PNG or WebP image.");return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);let img=document.createElement("img");img.src=photoUrl;img.alt="Uploaded room photograph";let stage=$("roomStage");let old=stage.querySelector("img");if(old)old.remove();stage.appendChild(img);$("roomPlaceholder").classList.add("hide");$("removePhoto").classList.remove("hide");$("roomStatus").textContent="Photo preview · local only";toast("Room photo loaded on this device.")});
 $("removePhoto").addEventListener("click",()=>{let img=$("roomStage").querySelector("img");if(img)img.remove();$("roomPlaceholder").classList.remove("hide");$("removePhoto").classList.add("hide");$("roomPhoto").value="";if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;$("roomStatus").textContent="Illustrative room view"});
 ["designW","designD","designH"].forEach(id=>$(id).addEventListener("change",renderSchedule));
-$("exportJson").addEventListener("click",()=>{blobDownload("arqentra-project.json",JSON.stringify(buildData(),null,2),"application/json");toast("Project JSON exported.")});
+$("exportOpenPlan").addEventListener("click",downloadOpenPlan);$("exportJson").addEventListener("click",()=>{blobDownload("arqentra-project.json",JSON.stringify(buildData(),null,2),"application/json");toast("Project JSON exported.")});
 $("exportCsv").addEventListener("click",()=>{downloadCsv();toast("Concept cut list exported.")});
 $("exportDxf").addEventListener("click",()=>{downloadDxf();toast("DXF footprint exported.")});
 $("printPack").addEventListener("click",()=>window.print());
