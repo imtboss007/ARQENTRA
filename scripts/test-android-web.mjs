@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
-const assets = ["index.html", "room-model.js", "room-geometry-ui.js"];
+const assets = ["index.html", "room-model.js", "room-geometry-ui.js", "design-visuals.js"];
 
 for (const name of assets) {
   const source = resolve(root, name);
