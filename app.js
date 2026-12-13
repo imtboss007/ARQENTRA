@@ -8,6 +8,7 @@ const DESIGN_VISUALS=window.ARQENTRA_DESIGN_VISUALS;
 const ASSEMBLY_MODEL=window.ARQENTRA_ASSEMBLY_MODEL;
 const ASSEMBLY_VIEWER=window.ARQENTRA_ASSEMBLY_VIEWER;
 const PLACEMENT_MODEL=window.ARQENTRA_PLACEMENT_MODEL;
+const ENGINEERING_REVIEW=window.ARQENTRA_ENGINEERING_REVIEW;
 let visualMode="concept";
 let furniturePlacement=PLACEMENT_MODEL.create();
 let furniturePlacementConceptId=null;
@@ -112,6 +113,7 @@ let counts=result.counts;
 $("furniturePlacementStatus").textContent="Placement review: "+result.status.replace("_"," ")+" · "+counts.passed+" passed · "+counts.failed+" failed · "+counts.warning+" warning · "+counts.not_evaluated+" not evaluated. This is a 2D footprint / bounding-volume check, not a structural or installation approval.";
 $("furniturePlacementChecks").innerHTML=result.checks.map(check=>'<li data-status="'+check.status+'"><strong>'+escapeAssemblyText(check.label)+' · '+check.status.replace("_"," ")+'</strong>'+escapeAssemblyText(check.message)+'</li>').join("");
 if(furniturePlacementConceptId)savedFurniturePlacements[furniturePlacementConceptId]=PLACEMENT_MODEL.normalize(furniturePlacement);
+renderEngineeringReview(roomModel,design,result);
 }
 function updateFurniturePlacement(){
 if(!selected)return;
@@ -127,6 +129,24 @@ elevationMM:furniturePlacement.elevationMM
 savedFurniturePlacements[selected.id]=PLACEMENT_MODEL.normalize(furniturePlacement);
 renderFurniturePlacement();
 save();
+}
+function renderEngineeringReview(roomModel,design,placementReview){
+if(!selected)return;
+ensureAssemblyState();
+let parts=currentAssemblyParts();
+let review=ENGINEERING_REVIEW.build({
+concept:{title:selected.title,type:selected.type,tagline:selected.tagline,features:selected.features,materials:selected.materials,hardware:hardware(selected).map(item=>item.item)},
+design:design,
+parts:parts,
+placementReview:placementReview,
+assembly:ASSEMBLY_MODEL.serialize(assemblyState),
+roomModel:roomModel
+});
+$("engineeringReviewOverall").textContent=review.status.replace("_"," ");
+$("engineeringReviewOverall").dataset.status=review.status;
+$("engineeringReviewGrid").innerHTML=review.roles.map(role=>
+'<article class="review-role" data-status="'+role.status+'"><div class="review-role-head"><div><strong>'+escapeAssemblyText(role.role)+'</strong><small>'+escapeAssemblyText(role.owner)+'</small></div><span class="review-role-status">'+role.status.replace("_"," ")+'</span></div><div class="review-finding">'+escapeAssemblyText(role.summary)+'</div><div class="review-role-findings">'+role.findings.map(item=>'<div class="review-finding"><strong>'+escapeAssemblyText(item.label)+' · '+item.status.replace("_"," ")+'</strong><div>'+escapeAssemblyText(item.detail)+'</div><em>Next: '+escapeAssemblyText(item.nextAction)+'</em></div>').join("")+'</div></article>'
+).join("");
 }
 function renderAssembly(){
 if(!selected)return;
@@ -202,7 +222,7 @@ if(next)next.focus();
 });
 }
 function blobDownload(name,text,type){let blob=new Blob([text],{type:type||"text/plain"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function buildData(){let x=readInputs(),w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h,parts=makeParts(selected,w,d,h),roomModel=buildRoomModel(x);ensureAssemblyState();activateFurniturePlacement();let placementRecord=PLACEMENT_MODEL.normalize(furniturePlacement),placementReview=PLACEMENT_MODEL.validate(roomModel,{widthMM:w,depthMM:d,heightMM:h},placementRecord);return {product:"ARQENTRA",version:"0.3.0",project:x,roomModel,furniturePlacement:placementRecord,placementReview,selectedConcept:{id:selected.id,title:selected.title,type:selected.type,description:selected.tagline,planningEstimateINR:selected.cost,materials:selected.materials,features:selected.features,envelopeMM:{width:w,depth:d,height:h},defaultBoardThicknessMM:+$("panelThickness").value||18,parts,hardware:hardware(selected),assemblyModel:ASSEMBLY_MODEL.serialize(assemblyState),workshopSequence:Array.from($("stepsList").querySelectorAll("li")).map(li=>li.textContent),cadModel:{type:"flat-panel-envelope-layout",modelledPartCount:parts.filter(p=>p.thicknessMM).reduce((n,p)=>n+p.qty,0),unmodelledFrameParts:parts.filter(p=>!p.thicknessMM).map(p=>p.name),layoutSheetWidthMM:2440,layoutGapMM:30}},disclaimer:"Concept-level planning and schematic rectangular component placement only. No verified assembly positions, holes, joinery, edge-banding allowances, grain constraints, hardware clearances, mechanism geometry, collision analysis, structural validation, CAM toolpaths or manufacturing approval."}}
+function buildData(){let x=readInputs(),w=+$("designW").value||selected.w,d=+$("designD").value||selected.d,h=+$("designH").value||selected.h,parts=makeParts(selected,w,d,h),roomModel=buildRoomModel(x);ensureAssemblyState();activateFurniturePlacement();let placementRecord=PLACEMENT_MODEL.normalize(furniturePlacement),placementReview=PLACEMENT_MODEL.validate(roomModel,{widthMM:w,depthMM:d,heightMM:h},placementRecord),engineeringReview=ENGINEERING_REVIEW.build({concept:{title:selected.title,type:selected.type,tagline:selected.tagline,features:selected.features,materials:selected.materials,hardware:hardware(selected).map(item=>item.item)},design:{widthMM:w,depthMM:d,heightMM:h},parts:parts,placementReview:placementReview,assembly:ASSEMBLY_MODEL.serialize(assemblyState),roomModel:roomModel});return {product:"ARQENTRA",version:"0.3.0",project:x,roomModel,furniturePlacement:placementRecord,placementReview,engineeringReview,selectedConcept:{id:selected.id,title:selected.title,type:selected.type,description:selected.tagline,planningEstimateINR:selected.cost,materials:selected.materials,features:selected.features,envelopeMM:{width:w,depth:d,height:h},defaultBoardThicknessMM:+$("panelThickness").value||18,parts,hardware:hardware(selected),assemblyModel:ASSEMBLY_MODEL.serialize(assemblyState),workshopSequence:Array.from($("stepsList").querySelectorAll("li")).map(li=>li.textContent),cadModel:{type:"flat-panel-envelope-layout",modelledPartCount:parts.filter(p=>p.thicknessMM).reduce((n,p)=>n+p.qty,0),unmodelledFrameParts:parts.filter(p=>!p.thicknessMM).map(p=>p.name),layoutSheetWidthMM:2440,layoutGapMM:30}},disclaimer:"Concept-level planning and schematic rectangular component placement only. No verified assembly positions, holes, joinery, edge-banding allowances, grain constraints, hardware clearances, mechanism geometry, collision analysis, structural validation, CAM toolpaths or manufacturing approval."}}
 function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"'}
 function downloadCsv(){let p=buildData().selectedConcept;let lines=[["Part","Quantity","Width mm","Length mm","Thickness mm","Thickness status","Material","Operation"].join(",")];p.parts.forEach(x=>lines.push([x.name,x.qty,x.width,x.height,x.thicknessMM??"",x.thicknessStatus,x.material,x.operation].map(csvCell).join(",")));blobDownload("arqentra-panel-schedule.csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8")}
 function downloadOpenPlan(){
