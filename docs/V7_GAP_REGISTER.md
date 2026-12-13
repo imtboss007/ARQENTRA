@@ -11,10 +11,10 @@ ARQENTRA is an evolving local-first interior / furniture design and fabrication-
 
 | Workstream | Implemented now | Still missing / not claimed |
 |---|---|---|
-| Product / spatial planning | Room dimensions, manual openings and obstructions, deterministic furniture concept discovery, budget fit, preliminary schedule | Automatic room reconstruction; constraint-aware furniture placement into a measured room; full room/service coordination; verified supplier pricing |
-| Furniture engineering | Envelope blueprint, preliminary schedule, manually editable component envelopes and CSV placement export | Furniture-family parametric definitions; verified orientation; joint/mating-face schema; hole and hardware coordinates; mechanism kinematics; material/structure calculations; assembly-fit and tolerance validation |
+| Product / spatial planning | Room dimensions, manual openings and obstructions, deterministic concept discovery, budget fit, preliminary schedule, manual furniture X/Y/90° placement, explicit wall clearance and evidence-based boundary / fixed-feature / door-approach checks | Automatic room reconstruction; walkability and ergonomic clearance; service coordination; moving-mechanism sweep checks; verified supplier pricing |
+| Furniture engineering | Envelope blueprint, preliminary schedule, manually editable component envelopes, room placement model and deterministic overlap checks against fully measured fixed features | Furniture-family parametric definitions; verified orientation; joint/mating-face schema; hole and hardware coordinates; mechanism kinematics; ergonomic/walkability; material/structure calculations; assembly-fit and tolerance validation |
 | CAD / manufacturing handoff | OpenPlan3D room-shell JSON, Panelizer v1 panel data, DXF panel outlines, local AgentCAD build123d script | Integrated parametric CAD assembly; STEP export of the actual assembled component transforms; machining features, nesting proof, CAM/postprocessors, inspection plans, process-capability calculations |
-| Multidisciplinary roles / agents | Roles and review gates identified in the V7 trace | No multi-agent runtime, no discipline-specific agents, no orchestration, tool permissions, evidence ledger or human approval queue |
+| Multidisciplinary roles / agents | Eight deterministic discipline review roles now consume project / placement evidence and expose status, finding and next action | No LLM or autonomous agents. Orchestration across model tools, delegated writes, evidence-linked approvals, permission scopes, rollback and agent observability remain open |
 | Source intelligence | Initial shortlist of seven with README/licence review; 39 supplemental GitHub metadata lookups; duplicate/identity notes | Full identity, repository, documentation, dependency, licence, security, execution and compatibility review of remaining candidate labels; no source should be called integrated merely because its metadata was found |
 | Design system | Warm natural-material identity; root colour, surface, line, radius and shadow custom properties extracted into design-tokens.css; app and lab styling separated | Full semantic token coverage, type/spacing/elevation/state matrix, theming and formal contrast audit remain open |
 | Motion / VFX | Blueprint drawing reveal; optional particle, gravity, jelly, road, finish, photo-tunnel, spiral and letter previews; reduced-motion CSS/JS paths | Cross-device motion review, measured frame-time/GPU/memory budgets, suspend/resume acceptance, full keyboard/screen-reader motion audit |
@@ -70,3 +70,17 @@ The current source register contains 160 source-name mentions and 129 normalised
 ## Application architecture update
 
 The main page is no longer a single 85 KB HTML file. The entry point is approximately 20 KB and loads separate design-tokens.css, app.css, app.js, room geometry, visual review, assembly and Experience Studio modules. Android staging copies and verifies the split application assets. This is a first modularisation step; the furniture catalogue and main controller still need domain-level extraction.
+
+## Measured-room placement milestone
+
+- Added placement-model.js with editable room-coordinate origin, 0/90/180/270 degree orientation, explicit wall / skirting clearance, optional user-defined doorway approach clearance and elevation.
+- A placement plan shows the selected furniture footprint and recorded fixed obstacles. The fit checks cover room boundary / ceiling, measured column / obstruction / beam overlap and user-defined doorway approach corridors.
+- Clearance values are not guessed. Blank wall clearance and blank doorway clearance remain not evaluated. Unknown fixed-feature dimensions remain not evaluated.
+- Placement is saved per concept in local browser storage and included in Project JSON with the validation summary.
+- This is a 2D footprint / bounding-volume screen. It does not model furniture-family sweep paths, circulation widths, ergonomics, access, structural loads, tipping, anchoring, mechanism kinematics or installation clearance.
+
+## Multidisciplinary review milestone
+
+- Added engineering-review.js and an eight-role evidence review board: spatial planning, furniture design, fabrication, CAD/drawing, mechanism, materials/procurement, safety/installation and quality/release.
+- Each role returns evidence state, details and a next action. Project JSON contains the review result.
+- This is deterministic rules-based review orchestration, not an AI agent network. No model/LLM or agent tool runner is active. See docs/ENGINEERING_REVIEW.md.
