@@ -86,3 +86,13 @@ These are design-review aids, not a CAD assembly, production drawing, nesting so
 The current milestone adds a **manual schematic component viewer** after concept selection. Scheduled panel quantities expand into separate rectangular envelope instances; users can select, hide, drag, position in XYZ and rotate in XYZ. Draft transforms persist locally and are included in Project JSON; a separate component-placement CSV is available.
 
 The first layout is a separated draft arrangement, not a real assembled location. Unclassified frame / mechanism parts remain unresolved. The viewer is an SVG envelope editor, not a CAD kernel, and does not validate joints, collision, loads, stability, mechanism movement or manufacturing. See [assembly editor scope and limits](docs/ASSEMBLY_EDITOR.md).
+
+## V7 Creative Experience Studio
+
+The optional Experience Studio exposes ten isolated visual prototypes: particle scatter, blueprint reveal, gravity page, exploded component study, jelly cards, page-road fly-through, furniture finish spin, local photo tunnel, spiral gallery and letter portal. These are previews only and do not change the core project inputs, navigation or manufacturing brief. Canvas scenes start only when selected and pause when the document is hidden; reduced-motion preferences are respected. The desktop particle study uses up to 90,000 points and adapts to smaller viewports.
+
+- [Experience Studio implementation](experience-lab.js)
+- [V7 implementation gap register](docs/V7_GAP_REGISTER.md)
+- [V7 section-by-section status](docs/V7_REQUIREMENTS_STATUS.md)
+
+The ten experiences are not a claim that the full V7 programme is complete. Furniture-family parametric assemblies, domain agents, source/licence verification, browser/device acceptance, performance profiling, accessibility and manufacturing validation remain open.
